@@ -1,12 +1,13 @@
-# Checks that the committed stylesheets (site.css, privacy.css) match the pages.
+# Checks that the committed Tailwind stylesheet (privacy.css) matches privacy.html.
 #
-# Why this exists: the pages no longer compile Tailwind in the browser. Tailwind is built ahead of
+# Why this exists: the page no longer compiles Tailwind in the browser. Tailwind is built ahead of
 # time by tailwind/build.sh, and it only emits the classes it finds in the HTML. If someone adds
-# a class to a page (say `mt-7`) and forgets to rebuild, the class silently does nothing on the
+# a class to privacy.html (say `mt-7`) and forgets to rebuild, the class silently does nothing on the
 # live site. This workflow rebuilds the CSS on every PR and push to main and fails when the result
 # differs from what is committed, so the fix is always "run sh tailwind/build.sh and commit".
 #
-# It does not deploy anything. GitHub Pages still publishes main as it is.
+# It does not deploy anything. GitHub Pages still publishes main as it is. The two entry pages use the
+# hand-written entry.css, which is not built and not checked here.
 name: CSS up to date
 
 on:
@@ -28,13 +29,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Rebuild the stylesheets from the pages
+      - name: Rebuild privacy.css from privacy.html
         run: sh tailwind/build.sh
 
-      # Any difference means a page uses classes the committed CSS does not have (or the reverse).
-      - name: Fail if the committed CSS is stale
+      # Any difference means privacy.html uses classes the committed CSS does not have (or the reverse).
+      - name: Fail if privacy.css is stale
         run: |
-          if ! git diff --exit-code -- site.css privacy.css; then
-            echo "::error::site.css or privacy.css is out of date. Run 'sh tailwind/build.sh' and commit the result."
+          if ! git diff --exit-code -- privacy.css; then
+            echo "::error::privacy.css is out of date. Run 'sh tailwind/build.sh' and commit the result."
             exit 1
           fi
