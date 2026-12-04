@@ -1,7 +1,8 @@
 /*
   Tailwind config for privacy.html, built into /privacy.css by tailwind/build.sh.
-  Kept separate from site.config.js because this page still uses the earlier teal accent; moving
-  it to the landing pages' blue is a design decision of its own, not part of dropping the CDN.
+  This is now the only Tailwind build: the entry pages use the hand-written entry.css. The page
+  still uses the earlier teal accent; moving it to the entry pages' blue is a design decision of
+  its own.
 */
 module.exports = {
     darkMode: 'class',
