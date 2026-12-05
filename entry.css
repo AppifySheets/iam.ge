@@ -204,6 +204,15 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .ticks li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: .7rem; color: var(--dim); font-size: .93rem; line-height: 1.5; }
 .ticks .i { font-size: 1.2rem; color: var(--acc); margin-top: .1rem; }
 
+/* ---------- facts only ---------- */
+/* The facts section reuses the address layout (.addr-g, .addr-card, .ticks). Its card adds a lower part: the line
+   "advice, only when you ask" and a picture of the portal's advice button. The picture is a span, not a link, so it
+   must not look pressable here: no hover change and the plain arrow cursor. */
+.facts-card .ticks { margin-top: 1rem; }
+.facts-ask { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.facts-ask .btn { margin-top: .8rem; }
+.btn.solid.facts-btn, .btn.solid.facts-btn:hover { cursor: default; background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+
 /* ---------- the reading: three numbered boxes ---------- */
 .num3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .num3 li { padding: 1.5rem 1.6rem 1.6rem; border: 1px solid var(--line); border-radius: var(--r-box); background: rgba(var(--bg-rgb), .7); }

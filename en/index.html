@@ -50,7 +50,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
     <link rel="preload" href="/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/entry.css?v=2">
+    <link rel="stylesheet" href="/entry.css?v=3">
     <script src="/entry.js" defer></script>
 </head>
 
@@ -178,7 +178,7 @@
 
         <!-- ─────────────────────────────────────────────────────────────
              THE THREE THINGS
-             Store, analyze, share, as wide rows. The first section: the "What it does" button jumps here.
+             Store, chart, share, as wide rows. The first section: the "What it does" button jumps here.
         ───────────────────────────────────────────────────────────── -->
         <section class="sec" id="what">
             <div class="wrap">
@@ -204,7 +204,7 @@
                     </li>
                     <li>
                         <div class="t">
-                            <p class="kick"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Analysis</p>
+                            <p class="kick"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Lab results</p>
                             <h3>One test, one line</h3>
                             <p>Values are pulled out of lab reports and placed on one chart, so you can see how they changed over the years. Units from different labs are converted for you.</p>
                         </div>
@@ -297,9 +297,42 @@
         </section>
 
         <!-- ─────────────────────────────────────────────────────────────
+             FACTS ONLY
+             What the app shows is what the documents say: values, units, the lab's reference range, dates and how a
+             value changed. It never says what a result means. The one way to get an interpretation is the profile's
+             advice button (მირჩიე / Advise me, personalized-health Shared/ProfileHubView), so the copy names that
+             button and promises an answer without saying how it is made (Petre, 2026-12-05: "app only states the
+             facts, without interpretation. the only way to get interpretation is to press the მირჩიე button").
+             The button in the card is a picture of the portal's button, not a link: there is nothing to press here.
+        ───────────────────────────────────────────────────────────── -->
+        <section class="sec band" id="facts">
+            <div class="wrap addr-g">
+                <div>
+                    <p class="kick">Facts only</p>
+                    <h2>iam.ge shows the facts and does not interpret them unless you ask</h2>
+                    <p class="tx">You see the values, units, reference ranges and dates as the document gives them, and how each value changed over time. On its own, iam.ge does not tell you what a result means and does not draw conclusions from it.</p>
+                    <p class="tx">If you want advice, press <b>Advise me</b> on your profile. We look at your documents and write back.</p>
+                </div>
+                <div class="pan addr-card facts-card">
+                    <p class="cap">What iam.ge shows</p>
+                    <ul class="ticks">
+                        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Values and units, as in the document</li>
+                        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>The lab's reference range</li>
+                        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>How each value changed over time</li>
+                        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>The original document next to it</li>
+                    </ul>
+                    <div class="facts-ask">
+                        <p class="cap">Advice, only when you ask</p>
+                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Advise me</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────────────────────────────
              MORE THINGS
         ───────────────────────────────────────────────────────────── -->
-        <section class="sec band" id="also">
+        <section class="sec" id="also">
             <div class="wrap">
                 <header class="sh">
                     <h2>More</h2>
@@ -355,7 +388,7 @@
              CONTROL
              Who sees what, and for how long. The link goes to the English part of the privacy notice.
         ───────────────────────────────────────────────────────────── -->
-        <section class="sec" id="trust">
+        <section class="sec band" id="trust">
             <div class="wrap">
                 <header class="sh">
                     <p class="kick">Control</p>
@@ -450,7 +483,7 @@
                         </details>
                         <details class="q">
                             <summary>Does iam.ge replace a doctor?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-                            <p>No. iam.ge does not diagnose and does not prescribe treatment. It sorts your documents so that you and your doctor can see the full picture.</p>
+                            <p>No. iam.ge does not diagnose, does not prescribe treatment and does not interpret results unless you ask. It sorts your documents so that you and your doctor can see the full picture. If you want advice, press <b>Advise me</b> on your profile.</p>
                         </details>
                     </div>
                 </div>
