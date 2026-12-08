@@ -4,8 +4,8 @@
    The list of the app's pages lives in the markup, once per page: the .car-item windows (data-key, data-phone and
    the picture) and the buttons in .dots (data-tab = the same key). This file reads them; it holds no list.
    It turns the carousel by the arrows, a press on a window at the side, a page's button, or the left and right arrow
-   keys while the focus is inside the carousel. The phone follows the window in front. Nothing here depends on the
-   system's reduced-motion setting. */
+   keys while the focus is inside the carousel. The phone follows the window in front: its picture slides the same way as
+   the windows. Nothing here depends on the system's reduced-motion setting. */
 (function () {
     'use strict';
     var tour = document.getElementById('tour');
@@ -18,8 +18,35 @@
     if (n < 2) return;
     var keys = items.map(function (el) { return el.getAttribute('data-key'); });
     var at = Math.max(0, keys.indexOf(tour.getAttribute('data-tab')));
+    var SLIDE_MS = 650;   // the same time as --turn in entry.css, so the phone's picture and the windows move together
+    var slide = null;     // the running slide of the phone's picture: the picture that leaves, and the two animations
 
-    function place() {
+    function endSlide() {
+        if (!slide) return;
+        slide.anims.forEach(function (a) { a.cancel(); });
+        if (slide.old.parentNode) slide.old.parentNode.removeChild(slide.old);
+        slide = null;
+    }
+    // The old picture slides out to one side and the new one in from the other, inside the phone's screen. dir is 1 when
+    // the new front window comes from the right, -1 from the left. Animations made by script are not cut by the
+    // reduced-motion rule in entry.css.
+    function slidePhone(src, alt, dir) {
+        var old = phone.cloneNode(false), ease = { duration: SLIDE_MS, easing: 'cubic-bezier(.3, .7, .2, 1)' };
+        old.className = 'leaving';
+        old.alt = '';
+        old.setAttribute('aria-hidden', 'true');
+        phone.parentNode.appendChild(old);
+        phone.src = src;
+        phone.alt = alt;
+        // the old picture holds its last place, out of sight, until it is removed (fill), so it never shows again for a frame
+        var out = old.animate([{ transform: 'none' }, { transform: 'translateX(' + (-dir * 100) + '%)' }],
+            { duration: ease.duration, easing: ease.easing, fill: 'forwards' });
+        var inn = phone.animate([{ transform: 'translateX(' + (dir * 100) + '%)' }, { transform: 'none' }], ease);
+        var cur = slide = { old: old, anims: [out, inn] };
+        out.onfinish = function () { if (slide === cur) endSlide(); };
+    }
+
+    function place(dir) {
         // Where each window stands, counted from the one in front: -1 and 1 look in from the sides, 2 and -2 wait outside.
         items.forEach(function (el, k) {
             var d = ((k - at) % n + n) % n, pos = d <= n / 2 ? d : d - n;
@@ -33,11 +60,20 @@
         });
         var front = items[at], shot = front.querySelector('img');
         if (phone && front.getAttribute('data-phone')) {
-            phone.src = front.getAttribute('data-phone');
-            phone.alt = shot ? shot.alt : '';
+            var src = front.getAttribute('data-phone'), alt = shot ? shot.alt : '';
+            if (src !== phone.getAttribute('src')) {
+                endSlide();
+                // no slide at the start (no direction), without the animations API, or when the phone is not drawn
+                if (dir && phone.animate && phone.offsetParent !== null) slidePhone(src, alt, dir);
+                else { phone.src = src; phone.alt = alt; }
+            }
         }
     }
-    function go(next) { at = (next % n + n) % n; place(); }
+    function go(next) {
+        var to = (next % n + n) % n, d = ((to - at) % n + n) % n;
+        at = to;
+        place(d <= n / 2 ? 1 : -1);
+    }
 
     tour.addEventListener('click', function (e) {
         var arrow = e.target.closest('.car-arrow'), dot = e.target.closest('.dots button'), item = e.target.closest('.car-item');

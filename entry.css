@@ -88,11 +88,11 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 
 /* ---------- the first screen: the carousel of the app's pages, then the words ---------- */
 .car-hero { overflow-x: clip; padding: 1.7rem 0 3rem; }
-.car { margin-top: 2.4rem; --cw: min(52vw, 62rem); }
+.car { margin-top: 2.4rem; --cw: min(52vw, 62rem); --turn: .65s; }
 .car-track { position: relative; display: grid; justify-content: center; }
 /* The windows sit on top of each other; data-pos says where each one stands, counted from the one in front:
    -1 and 1 look in from the sides, -2 and 2 wait outside. */
-.car-item { grid-area: 1 / 1; width: var(--cw); transition: transform .65s cubic-bezier(.3, .7, .2, 1), opacity .65s; }
+.car-item { grid-area: 1 / 1; width: var(--cw); transition: transform var(--turn) cubic-bezier(.3, .7, .2, 1), opacity var(--turn); }
 .car-item[data-pos="0"] { z-index: 3; }
 .car-item[data-pos="-1"] { transform: translateX(-77%) scale(.8); opacity: .45; z-index: 2; cursor: pointer; }
 .car-item[data-pos="1"] { transform: translateX(77%) scale(.8); opacity: .45; z-index: 2; cursor: pointer; }
@@ -125,8 +125,9 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .phone { border: 1px solid var(--line2); border-radius: 2rem; padding: .55rem; background: #0a111d; box-shadow: 0 2rem 4.5rem -1.5rem rgba(0, 0, 0, .95), 0 0 3.5rem -1.2rem rgba(var(--glow-rgb), .5); }
 .phone-in { position: relative; overflow: hidden; border-radius: 1.5rem; background: var(--bg); }
 .shot { aspect-ratio: 1728 / 1000; overflow: hidden; background: var(--bg); }
-.shot.ph { aspect-ratio: 390 / 800; }
+.shot.ph { aspect-ratio: 390 / 800; position: relative; }
 .shot img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; }
+.shot.ph img.leaving { position: absolute; top: 0; left: 0; }
 
 /* the words under the carousel: the headline, the buttons, the paragraph, the fine line */
 .hero-t { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -318,8 +319,11 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
     .hero-t .cta .btn { flex: 1 1 auto; }
 }
 
-/* People who asked their device for less motion: no slide, no smooth scroll. */
+/* People who asked their device for less motion: no smooth scroll and no small transitions. The carousel's turn stays,
+   because it only moves on a press, and with a desktop's animation setting off the windows would jump from page to page.
+   The phone's picture is moved by entry.js, which this block does not reach. */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .car-item { transition-duration: var(--turn) !important; }
 }
