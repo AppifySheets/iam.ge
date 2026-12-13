@@ -12,6 +12,7 @@
         at app.iam.ge, the @iam.ge mail addresses, the back office and the reading of documents.
 
         Every statement here was checked against AppifySheets/personalized-health (main at f13007a, 2026-10-28).
+        The advice review paragraph under "Who reads" was checked against main on 2026-12-13.
         When the service changes what it collects, who it sends data to or how long it keeps it, this page changes
         with it, and its date moves. If the change touches what people consented to (ConsentText.cs in the portal),
         the portal asks them again; this page only describes.
@@ -92,7 +93,7 @@
         <article id="ka" lang="ka">
             <p class="text-sm"><a href="#en">English</a></p>
             <h1 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-3 text-zinc-100">როგორ ვიყენებთ თქვენს ინფორმაციას</h1>
-            <p class="text-sm">ვერსია: 2026 წლის 1 ნოემბერი</p>
+            <p class="text-sm">ვერსია: 2026 წლის 13 დეკემბერი</p>
 
             <p>ეს შეტყობინება ეხება iam.ge-ს: პორტალს app.iam.ge-ზე, თქვენს @iam.ge ელფოსტის მისამართს და სისტემას, რომელიც თქვენს დოკუმენტებს კითხულობს. ის "პერსონალურ მონაცემთა დაცვის შესახებ" საქართველოს კანონის მიხედვით არის მომზადებული.</p>
 
@@ -135,6 +136,13 @@
             </ul>
             <p>არც Google და არც Anthropic თქვენს დოკუმენტებზე მოდელებს არ ავარჯიშებს. ორივე მიღებულ მონაცემებს თავისი პირობების მიხედვით გარკვეული დროით ინახავს.</p>
             <p>თუ ამაზე თანხმობა მოგვეცით, მხარდაჭერისა და შემოწმებისთვის ოპერატორს შეუძლია ნახოს თქვენი ანგარიში ისე, როგორც მას თქვენ ხედავთ, ცვლილებების შეტანის გარეშე. ყოველი ასეთი ნახვა ოპერატორის სახელით აღირიცხება. გარდა ამისა, iam.ge-ს მართვის პროგრამაში ყველა ჩანაწერს ხედავენ ის ადამიანები, ვინც სერვისს მართავს.</p>
+            <!-- The advice review (personalized-health, docs/superpowers/specs/2026-12-07-advice-review-design.md): every
+                 answer to an advice request ("advise me", მირჩიე) is checked by a doctor acting for the controller before
+                 it is sent. The doctor reads the record through a one-hour, read-only share that iam.ge makes per draft;
+                 it shows on the person's Sharing page and each document opened is logged, as for any doctor's share.
+                 Pressing "Ask for advice" is the agreement (AdviceText.ReviewedByDoctor says it above the button), so the
+                 sign-up consent did not change for it (Petre, 2026-12-09). -->
+            <p>როცა რჩევას ითხოვთ, პასუხს გაგზავნამდე ამოწმებს ექიმი, რომელიც დამმუშავებლის სახელით მუშაობს. ამისთვის მას ერთი საათის განმავლობაში, ცვლილებების შეტანის გარეშე შეუძლია ნახოს იმ ადამიანის ჩანაწერი (დოკუმენტები, შედეგები და ჯანმრთელობის ისტორია), ვისზეც რჩევა ითხოვეთ. ეს წვდომა გაზიარების გვერდზე ჩანს და ყოველი დოკუმენტი, რომელსაც ექიმი გახსნის, აღირიცხება.</p>
 
             <h2 id="ka-recipients">ვის გადაეცემა</h2>
             <ul>
@@ -199,7 +207,7 @@
         <article id="en" lang="en">
             <p class="text-sm"><a href="#ka">ქართული</a></p>
             <h1 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-3 text-zinc-100">How we use your information</h1>
-            <p class="text-sm">Version of 1 November 2026. This is a translation; the Georgian text above is the one that applies.</p>
+            <p class="text-sm">Version of 13 December 2026. This is a translation; the Georgian text above is the one that applies.</p>
 
             <p>This notice covers iam.ge: the portal at app.iam.ge, your @iam.ge email address and the system that reads your documents. It is given under the Law of Georgia on Personal Data Protection.</p>
 
@@ -242,6 +250,7 @@
             </ul>
             <p>Neither Google nor Anthropic trains models on your documents. Both keep what they receive for a limited time under their own terms.</p>
             <p>If you have agreed to it, an operator can view your account the way you see it, for support and checks, without changing anything. Each such view is recorded under the operator's name. Separately, the people who run iam.ge can see every record in its back office.</p>
+            <p>When you ask for advice, a doctor acting for the controller checks the answer before it is sent. To do so, the doctor can see the record of the person the advice is about (documents, results and health record) for one hour, without changing anything. This access shows on your Sharing page, and every document the doctor opens is recorded.</p>
 
             <h2 id="en-recipients">Who receives it</h2>
             <ul>
