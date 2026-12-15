@@ -140,9 +140,14 @@
                  answer to an advice request ("advise me", მირჩიე) is checked by a doctor acting for the controller before
                  it is sent. The doctor reads the record through a one-hour, read-only share that iam.ge makes per draft;
                  it shows on the person's Sharing page and each document opened is logged, as for any doctor's share.
+                 Since 2026-12-14 (personalized-health 45c3b1fb, ReviewMasking) that record is de-identified: no page
+                 pictures, the person named "Person under review", the birth date cut to its month, and names, ID numbers
+                 and birth dates masked in transcripts and document names. Notes and the history timeline are closed to
+                 the reviewer. The clinic and the paper's own doctor stay visible, so the record is pseudonymised, not
+                 anonymous, and this paragraph stays.
                  Pressing "Ask for advice" is the agreement (AdviceText.ReviewedByDoctor says it above the button), so the
                  sign-up consent did not change for it (Petre, 2026-12-09). -->
-            <p>როცა რჩევას ითხოვთ, პასუხს გაგზავნამდე ამოწმებს ექიმი, რომელიც დამმუშავებლის სახელით მუშაობს. ამისთვის მას ერთი საათის განმავლობაში, ცვლილებების შეტანის გარეშე შეუძლია ნახოს იმ ადამიანის ჩანაწერი (დოკუმენტები, შედეგები და ჯანმრთელობის ისტორია), ვისზეც რჩევა ითხოვეთ. ეს წვდომა გაზიარების გვერდზე ჩანს და ყოველი დოკუმენტი, რომელსაც ექიმი გახსნის, აღირიცხება.</p>
+            <p>როცა რჩევას ითხოვთ, პასუხს გაგზავნამდე ამოწმებს ექიმი, რომელიც დამმუშავებლის სახელით მუშაობს. ამისთვის მას ერთი საათის განმავლობაში, ცვლილებების შეტანის გარეშე შეუძლია ნახოს იმ ადამიანის შედეგები, ჯანმრთელობის ისტორია და დოკუმენტების ტექსტი, ვისზეც რჩევა ითხოვეთ. ექიმი ვერ ხედავს ამ ადამიანის სახელს, პირად ნომერს, დაბადების ზუსტ თარიღს და დოკუმენტების სურათებს. ეს წვდომა გაზიარების გვერდზე ჩანს და ყოველი დოკუმენტი, რომელსაც ექიმი გახსნის, აღირიცხება.</p>
 
             <h2 id="ka-recipients">ვის გადაეცემა</h2>
             <ul>
@@ -250,7 +255,7 @@
             </ul>
             <p>Neither Google nor Anthropic trains models on your documents. Both keep what they receive for a limited time under their own terms.</p>
             <p>If you have agreed to it, an operator can view your account the way you see it, for support and checks, without changing anything. Each such view is recorded under the operator's name. Separately, the people who run iam.ge can see every record in its back office.</p>
-            <p>When you ask for advice, a doctor acting for the controller checks the answer before it is sent. To do so, the doctor can see the record of the person the advice is about (documents, results and health record) for one hour, without changing anything. This access shows on your Sharing page, and every document the doctor opens is recorded.</p>
+            <p>When you ask for advice, a doctor acting for the controller checks the answer before it is sent. To do so, the doctor can see the results, health record and document texts of the person the advice is about for one hour, without changing anything. The doctor does not see the person's name, personal ID number, exact birth date or the pictures of the papers. This access shows on your Sharing page, and every document the doctor opens is recorded.</p>
 
             <h2 id="en-recipients">Who receives it</h2>
             <ul>
