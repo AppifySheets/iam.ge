@@ -87,8 +87,10 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .st.ok .i { color: var(--acc); }
 
 /* ---------- the first screen: the carousel of the app's pages, then the words ---------- */
-.car-hero { overflow-x: clip; padding: 1.7rem 0 3rem; }
-.car { margin-top: 2.4rem; --cw: min(52vw, 62rem); --turn: .65s; }
+.car-hero { overflow-x: clip; padding: 1.5rem 0 3rem; }
+/* the window's width: 52vw up to 62rem, smaller on a short screen so the buttons under the text stay in the first screen
+   (32.5rem: everything in the first screen except the picture; 1.728: the picture's width over its height), never under 36rem */
+.car { --cw: clamp(36rem, (100vh - 32.5rem) * 1.728, min(52vw, 62rem)); --turn: .65s; }
 .car-track { position: relative; display: grid; justify-content: center; }
 /* The windows sit on top of each other; data-pos says where each one stands, counted from the one in front:
    -1 and 1 look in from the sides, -2 and 2 wait outside. */
@@ -102,7 +104,7 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .car-item:not([data-pos="0"]) .win { box-shadow: none; }
 .car-item:not([data-pos="0"]) img { pointer-events: none; }
 .car-phone { grid-area: 1 / 1; width: var(--cw); position: relative; z-index: 4; pointer-events: none; }
-.car-phone .phone { position: absolute; right: -2.6rem; bottom: -1.5rem; width: 12.5rem; pointer-events: auto; }
+.car-phone .phone { position: absolute; right: -2.6rem; bottom: -1.5rem; width: min(12.5rem, var(--cw) * .26); pointer-events: auto; }
 .car-ctl { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.6rem; padding-inline: var(--gut); }
 .car-ctl[hidden] { display: none; }
 .car-arrow { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); color: var(--ink); font-size: 1.15rem; transition: border-color .15s, color .15s; }
@@ -129,11 +131,11 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .shot img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; }
 .shot.ph img.leaving { position: absolute; top: 0; left: 0; }
 
-/* the words under the carousel: the headline, the buttons, the paragraph, the fine line */
+/* the words under the carousel: the headline, the paragraph, the fine line, the buttons */
 .hero-t { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero-t .sub { order: 3; margin: 1.5rem auto 0; max-width: 50rem; color: var(--dim); font-size: 1.05rem; line-height: 1.65; }
-.hero-t .cta { order: 2; margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
-.hero-t .fine { order: 4; margin: .8rem auto 0; max-width: 33rem; color: var(--quiet); font-size: .86rem; line-height: 1.5; }
+.hero-t .sub { margin: 1.25rem auto 0; max-width: 50rem; color: var(--dim); font-size: 1.05rem; line-height: 1.65; }
+.hero-t .fine { margin: .8rem auto 0; max-width: 33rem; color: var(--quiet); font-size: .86rem; line-height: 1.5; }
+.hero-t .cta { margin-top: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
 .car-hero h1 { font-size: 3rem; }
 
 /* ---------- a section ---------- */
