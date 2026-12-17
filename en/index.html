@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,9 +18,12 @@
         language endpoint, https://app.iam.ge/language/en?back=%2F, which sets the portal's iam-lang cookie
         and redirects to the app. The Georgian page uses /language/ka, the English page /language/en.
 
-        The look is plain CSS in /entry.css and the carousel is /entry.js (the only script). Both pages use them; there is
-        no build step for these two pages. Fonts and the app's pictures (/fonts, /app) are served from this site too, so
-        a visit sends nothing to another host. privacy.html is separate and still uses the Tailwind-built /privacy.css.
+        The look is plain CSS in /entry.css, the carousel is /entry.js and the dark and light button is /theme.js (the
+        only two scripts; privacy.html uses theme.js too). Both pages use them; there is no build step for these two
+        pages. Light is the first look for everyone: <html> says data-theme="light" here, so the page is light without
+        any script, and theme.js sets a saved dark choice before the first paint. Fonts and the app's pictures (/fonts,
+        /app/light and /app/dark) are served from this site too, so a visit sends nothing to another host.
+        privacy.html is separate and still uses the Tailwind-built /privacy.css, with its own small style block.
 
         Brand: the portal's mark and wordmark, "iam.ge" in JetBrains Mono. The copy carries the message: a place for
         medical documents, built for patients first. Plain headings, no slogans; the copy should read like a person
@@ -50,8 +53,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
     <link rel="preload" href="/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/entry.css?v=5">
-    <script src="/entry.js?v=2" defer></script>
+    <script src="/theme.js?v=1"></script>
+    <link rel="stylesheet" href="/entry.css?v=6">
+    <script src="/entry.js?v=3" defer></script>
 </head>
 
 <body>
@@ -59,6 +63,7 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
         <symbol id="i-arrowR" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
         <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
         <symbol id="i-chevL" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
         <symbol id="i-chevR" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
@@ -70,6 +75,7 @@
         <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
         <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6Z"/></symbol>
         <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
         <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
@@ -78,6 +84,7 @@
         <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
         <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
         <symbol id="i-steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
         <symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
         <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -85,13 +92,17 @@
 
     <!-- ─────────────────────────────────────────────────────────────
          BAR ON TOP
-         The brand on the left; the other language and the sign-in button on the right.
+         The brand on the left, with the dark and light button beside it (hidden until theme.js shows it); the other
+         language and the sign-in button on the right.
          No price link: the cost has its own block near the end of the page.
     ───────────────────────────────────────────────────────────── -->
     <nav class="nav" aria-label="iam.ge">
         <div class="wrap">
             <!-- Mark and wordmark: the portal's brand, the same drawing as the icon without its tile -->
-            <a class="brand" href="/en/"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(7 6) scale(2.6)"><circle cx="13" cy="9" r="6" fill="#6cc8ff"/><path fill="#6cc8ff" d="M2,29c0-6.6,4.9-12,11-12c1.3,0,2.5,0.2,3.6,0.6C15.6,18.8,15,20.4,15,22.3c0,1.9,0.9,3.6,2.4,5.1L19,29H2z"/><path fill="#ff8a93" d="M24,31l-5.2-5.1C17.7,24.8,17,23.6,17,22.3c0-1.8,1.4-3.3,3.2-3.3c1.6,0,2.9,1,3.8,2.3c0.9-1.3,2.2-2.3,3.8-2.3c1.8,0,3.2,1.5,3.2,3.3c0,1.3-0.7,2.5-1.8,3.6L24,31z"/></g></svg>iam.ge</a>
+            <div class="nav-l">
+                <a class="brand" href="/en/"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(7 6) scale(2.6)"><circle cx="13" cy="9" r="6" class="mk"/><path class="mk" d="M2,29c0-6.6,4.9-12,11-12c1.3,0,2.5,0.2,3.6,0.6C15.6,18.8,15,20.4,15,22.3c0,1.9,0.9,3.6,2.4,5.1L19,29H2z"/><path class="ht" d="M24,31l-5.2-5.1C17.7,24.8,17,23.6,17,22.3c0-1.8,1.4-3.3,3.2-3.3c1.6,0,2.9,1,3.8,2.3c0.9-1.3,2.2-2.3,3.8-2.3c1.8,0,3.2,1.5,3.2,3.3c0,1.3-0.7,2.5-1.8,3.6L24,31z"/></g></svg>iam.ge</a>
+                <button type="button" class="tt" data-theme-button hidden aria-label="Switch to the dark theme" title="Switch to the dark theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            </div>
             <div class="nav-r">
                 <!-- The same page in Georgian; the app link over there carries Georgian into the portal -->
                 <a class="lang" href="/" lang="ka" hreflang="ka">ქართული</a>
@@ -107,38 +118,39 @@
              The carousel of the app's pages, then the headline, the paragraph, the fine line and the two buttons.
              The three pages are the three .car-item windows and the three buttons under them (data-key and data-tab hold the same key).
              entry.js reads them; it holds no list. To change a page: change its key in the window (data-key, data-phone, the picture)
-             and in its button, in both language files. The pictures are app/t-<key>.webp (desktop, 1728x1000) and app/p-<key>.webp (phone, 390x800).
+             and in its button, in both language files. The pictures are app/light/t-<key>.webp (desktop, 1728x1000) and app/light/p-<key>.webp (phone, 390x800),
+             and the same names in app/dark/; theme.js swaps the folder in the addresses.
              Without the script the front window and the phone show and the buttons stay hidden.
         ───────────────────────────────────────────────────────────── -->
         <section class="car-hero">
             <div class="car" id="tour" data-tab="profile">
                 <div class="car-track">
-                    <div class="car-item" data-key="profile" data-phone="/app/p-profile.webp" data-pos="0" aria-hidden="false">
+                    <div class="car-item" data-key="profile" data-phone="/app/light/p-profile.webp" data-pos="0" aria-hidden="false">
                         <div class="win">
                             <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>app.iam.ge</span><span></span></div>
                             <div class="win-body">
                                 <div class="shot">
-                                    <img src="/app/t-profile.webp" alt="app.iam.ge: Profile" width="1728" height="1000" fetchpriority="high">
+                                    <img src="/app/light/t-profile.webp" alt="app.iam.ge: Profile" width="1728" height="1000" fetchpriority="high">
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="car-item" data-key="tests" data-phone="/app/p-tests.webp" data-pos="1" aria-hidden="true">
+                    <div class="car-item" data-key="tests" data-phone="/app/light/p-tests.webp" data-pos="1" aria-hidden="true">
                         <div class="win">
                             <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>app.iam.ge</span><span></span></div>
                             <div class="win-body">
                                 <div class="shot">
-                                    <img src="/app/t-tests.webp" alt="app.iam.ge: Tests" width="1728" height="1000" loading="lazy" decoding="async">
+                                    <img src="/app/light/t-tests.webp" alt="app.iam.ge: Tests" width="1728" height="1000" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="car-item" data-key="documents" data-phone="/app/p-documents.webp" data-pos="-1" aria-hidden="true">
+                    <div class="car-item" data-key="documents" data-phone="/app/light/p-documents.webp" data-pos="-1" aria-hidden="true">
                         <div class="win">
                             <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>app.iam.ge</span><span></span></div>
                             <div class="win-body">
                                 <div class="shot">
-                                    <img src="/app/t-documents.webp" alt="app.iam.ge: Documents" width="1728" height="1000" loading="lazy" decoding="async">
+                                    <img src="/app/light/t-documents.webp" alt="app.iam.ge: Documents" width="1728" height="1000" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -147,7 +159,7 @@
                         <div class="phone">
                             <div class="phone-in">
                                 <div class="shot ph">
-                                    <img src="/app/p-profile.webp" alt="app.iam.ge: Profile" width="390" height="800">
+                                    <img src="/app/light/p-profile.webp" alt="app.iam.ge: Profile" width="390" height="800">
                                 </div>
                             </div>
                         </div>
@@ -323,7 +335,7 @@
                     </ul>
                     <div class="facts-ask">
                         <p class="cap">Advice, only when you ask</p>
-                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Advise me</span>
+                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Advise me</span>
                     </div>
                 </div>
             </div>
@@ -511,7 +523,7 @@
     ───────────────────────────────────────────────────────────── -->
     <footer class="foot">
         <div class="wrap">
-            <span class="l"><span class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(7 6) scale(2.6)"><circle cx="13" cy="9" r="6" fill="#6cc8ff"/><path fill="#6cc8ff" d="M2,29c0-6.6,4.9-12,11-12c1.3,0,2.5,0.2,3.6,0.6C15.6,18.8,15,20.4,15,22.3c0,1.9,0.9,3.6,2.4,5.1L19,29H2z"/><path fill="#ff8a93" d="M24,31l-5.2-5.1C17.7,24.8,17,23.6,17,22.3c0-1.8,1.4-3.3,3.2-3.3c1.6,0,2.9,1,3.8,2.3c0.9-1.3,2.2-2.3,3.8-2.3c1.8,0,3.2,1.5,3.2,3.3c0,1.3-0.7,2.5-1.8,3.6L24,31z"/></g></svg>iam.ge</span><span>© 2026</span></span>
+            <span class="l"><span class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(7 6) scale(2.6)"><circle cx="13" cy="9" r="6" class="mk"/><path class="mk" d="M2,29c0-6.6,4.9-12,11-12c1.3,0,2.5,0.2,3.6,0.6C15.6,18.8,15,20.4,15,22.3c0,1.9,0.9,3.6,2.4,5.1L19,29H2z"/><path class="ht" d="M24,31l-5.2-5.1C17.7,24.8,17,23.6,17,22.3c0-1.8,1.4-3.3,3.2-3.3c1.6,0,2.9,1,3.8,2.3c0.9-1.3,2.2-2.3,3.8-2.3c1.8,0,3.2,1.5,3.2,3.3c0,1.3-0.7,2.5-1.8,3.6L24,31z"/></g></svg>iam.ge</span><span>© 2026</span></span>
             <nav aria-label="Links">
                 <!-- The privacy notice is one page with a Georgian and an English part; the Google sign-in consent screen links to the same page -->
                 <a href="/privacy#en">Privacy</a>

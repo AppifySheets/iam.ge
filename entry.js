@@ -1,5 +1,7 @@
-/* The carousel at the top of the entry pages (index.html and en/index.html). It is the only script on them.
-   Without it the page still reads well: the front window and the phone show, the rest of the page is plain HTML.
+/* The carousel at the top of the entry pages (index.html and en/index.html). The only other script on them is
+   /theme.js, the dark and light button; the two do not call each other. A switch of look changes the folder in the
+   pictures' addresses (src and data-phone) and this file reads them again at each turn, so the carousel works in both looks.
+   Without this file the page still reads well: the front window and the phone show, the rest of the page is plain HTML.
 
    The list of the app's pages lives in the markup, once per page: the .car-item windows (data-key, data-phone and
    the picture) and the buttons in .dots (data-tab = the same key). This file reads them; it holds no list.
