@@ -2,12 +2,15 @@
    Plain CSS, written by hand: no build step, nothing to rebuild when a page changes. (privacy.html still
    uses the Tailwind-built privacy.css.)
 
-   The look is the portal's own dark palette, its two typefaces and its soft panels, with one ice blue for what can be
-   pressed. Sizes are in rem and the root size grows with the window, so the page fills a 2560 screen the way it fills a
+   The look is the portal's own palette in its two looks, its two typefaces and its soft panels, with one blue for what
+   can be pressed. The dark look is the base of this file; the light look is its own section at the end, under
+   :root[data-theme="light"], and changes colours, shadows, the pictures' frame and the side windows' veil. Every page says
+   data-theme="light" in its markup, and /theme.js (the dark and light button) sets "dark" for a visitor who chose it.
+   Sizes are in rem and the root size grows with the window, so the page fills a 2560 screen the way it fills a
    1440 one. No state is told by colour alone: in range is a tick in a circle, out of range a triangle.
 
    Order: fonts and base, the bar on top, buttons, the first screen with the carousel, the sections below it, the foot,
-   then the narrower windows. */
+   then the narrower windows, then the light look. */
 
 /* ---------- fonts: the site's own files, nothing is fetched from another host ---------- */
 @font-face { font-family: "Noto Sans Georgian"; src: url(fonts/noto-sans-georgian-georgian.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap;
@@ -39,6 +42,8 @@ svg { display: block; }
     --ink: #eaf4ff; --dim: #a9bed5; --quiet: #7d94ad;
     --acc: #6cc8ff; --acc-hi: #9adaff; --on-acc: #04121f; --acc-rgb: 108, 200, 255; --glow-rgb: 46, 168, 255;
     --warn: #ffbe4d; --warn-rgb: 255, 190, 77;
+    --mark: #6cc8ff; --heart: #ff8a93;
+    --advise: linear-gradient(135deg, #d3b8ff 0%, #b18cff 55%, #9a6dff 100%); --on-advise: #140b2b;
     --sans: "Noto Sans Georgian", "Segoe UI", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", "Noto Sans Georgian", ui-monospace, monospace;
     --r-panel: 1.2rem; --r-item: .8rem; --r-box: .95rem;
@@ -64,6 +69,16 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 /* The brand: the portal's mark (the icon's person and heart without its tile) glowing in the accent, then "iam.ge" in JetBrains Mono. */
 .brand { display: inline-flex; align-items: center; gap: .65rem; font: 700 1.15rem/1 var(--mono); letter-spacing: -.02em; color: var(--ink); }
 .brand svg { width: 1.75rem; height: 1.75rem; flex: none; filter: drop-shadow(0 0 7px rgba(var(--acc-rgb), .6)); }
+.mk { fill: var(--mark); } .ht { fill: var(--heart); }   /* the drawing's two colours, so each look can set its own */
+/* The dark and light button stands beside the brand, as in the portal's menu: one icon with no frame, a moon on the light
+   look (it leads to the dark) and a sun on the dark one. It is hidden in the markup, and /theme.js shows it. */
+.nav-l { display: flex; align-items: center; gap: .9rem; }
+.tt { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-item); color: var(--dim); transition: color .15s, background-color .15s; }
+.tt[hidden] { display: none; }
+.tt:hover { color: var(--ink); background: var(--raise); }
+.tt .i { font-size: 1.2rem; }
+:root[data-theme="light"] .tt .sun, :root[data-theme="dark"] .tt .moon { display: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s !important; }   /* the short fade of a switch */
 .nav-r { display: flex; align-items: center; gap: 1.5rem; }
 .nav-r .lang { color: var(--dim); font-size: .93rem; font-weight: 500; }
 .nav-r .lang:hover { color: var(--ink); }
@@ -214,7 +229,8 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .facts-card .ticks { margin-top: 1rem; }
 .facts-ask { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .facts-ask .btn { margin-top: .8rem; }
-.btn.solid.facts-btn, .btn.solid.facts-btn:hover { cursor: default; background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+.btn.solid.facts-btn, .btn.solid.facts-btn:hover { cursor: default; background: var(--advise); border-color: transparent; color: var(--on-advise);
+    box-shadow: 0 0 0 3px rgba(167, 130, 255, .18), 0 0 24px -2px rgba(167, 130, 255, .55); }   /* the portal's advice button is violet, in both looks */
 
 /* ---------- the reading: three numbered boxes ---------- */
 .num3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
@@ -316,7 +332,14 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
     .dots button { height: 2.3rem; padding: 0 .8rem; font-size: .86rem; }
 }
 @media (max-width: 560px) {
+    /* the bar holds the brand, the dark and light button, the language and the sign-in, so each part gets a little tighter */
+    .nav-l { gap: .35rem; }
+    .nav .brand { gap: .45rem; font-size: 1.05rem; }
+    .nav .brand svg { width: 1.5rem; height: 1.5rem; }
+    .nav-r { gap: .6rem; }
     .nav-r .lang { font-size: .88rem; }
+    .nav-r .btn.sm { padding: 0 .75rem; font-size: .86rem; }
+    .nav-r .btn.sm .i { display: none; }
     .btn.lg { height: 3.2rem; padding: 0 1.3rem; }
     .hero-t .cta .btn { flex: 1 1 auto; }
 }
@@ -329,3 +352,74 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     .car-item { transition-duration: var(--turn) !important; }
 }
+
+/* ---------- the light look ----------
+   Every page starts light (data-theme="light" in the markup); the dark rules above are the base and this section only
+   changes what the light look needs. The colours are the portal's own light set. No surface is white: the page, the
+   panels and the windows are tints of one blue, and white is only the words on a filled button. The page stands on the
+   portal's ground with the light falling from the top; the windows are lifted off it by a light frame and a deep soft
+   shadow. Nothing glows here: what glows on the dark ground has a shadow, or nothing. A state is never told by colour alone. */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #b5c6dc; --bg-rgb: 181, 198, 220;
+    --card: #d2ddeb; --solid: #d2ddeb; --float: #e1e8f2;
+    --raise: rgba(4, 74, 156, .08);
+    --line: rgba(12, 42, 84, .18); --line2: rgba(12, 42, 84, .34);
+    --ink: #081627; --dim: #2e4058; --quiet: #3f5068;
+    --acc: #033f86; --fill: #044a9c; --acc-hi: #033d82; --on-acc: #fff; --acc-rgb: 4, 74, 156; --glow-rgb: 40, 140, 240;
+    --warn: #8a4f00; --warn-rgb: 138, 79, 0;
+    --mark: #044a9c; --heart: #c92f4b;
+    --advise: linear-gradient(135deg, #6c43dc 0%, #5530c4 55%, #4526a8 100%); --on-advise: #fff;
+    --sh: 0 1px 2px rgba(10, 32, 68, .08), 0 14px 30px -16px rgba(10, 32, 68, .4);
+    --sh-win: 0 1px 2px rgba(10, 32, 68, .14), 0 1rem 2rem -1rem rgba(10, 32, 68, .35), 0 3rem 5.5rem -1.8rem rgba(10, 32, 68, .62);
+    --sh-btn: 0 10px 22px -10px rgba(4, 74, 156, .7);
+    --veil: rgba(190, 205, 224, .46);
+}
+:root[data-theme="light"] body { background-image: radial-gradient(78rem 52rem at 50% -8rem, rgba(234, 240, 247, .98), rgba(212, 222, 236, .7) 45%, transparent 74%); }
+:root[data-theme="light"] ::selection { background: rgba(4, 74, 156, .26); color: #081627; }
+
+/* no glow: the dark look's glows become a shadow, or nothing */
+:root[data-theme="light"] :is(h1 em, .cost .big, .mval-v b) { text-shadow: none; }
+:root[data-theme="light"] .brand svg { filter: none; }
+:root[data-theme="light"] .trust .k { box-shadow: none; }
+:root[data-theme="light"] h1 em { color: var(--fill); }
+
+/* the bar, the bands and the last block */
+:root[data-theme="light"] .nav { background: rgba(210, 221, 235, .82); }
+:root[data-theme="light"] .sec.band { background: rgba(210, 221, 235, .5); }
+:root[data-theme="light"] .band .pan, :root[data-theme="light"] .band .q { background: #dbe4f0; }
+:root[data-theme="light"] .end { background: radial-gradient(60% 120% at 50% 0%, rgba(40, 140, 240, .26), transparent 72%), linear-gradient(180deg, #dde6f1, #c8d6e8); }
+:root[data-theme="light"] .hero-t .fine, :root[data-theme="light"] .end .fine { color: var(--dim); }
+
+/* buttons: the filled one is the portal's deep blue, the others are a veil of the page's colour; the advice button's picture keeps its violet */
+:root[data-theme="light"] .btn:not(.solid) { background: rgba(225, 232, 242, .6); }
+:root[data-theme="light"] .btn.solid:not(.facts-btn) { background: var(--fill); border-color: var(--fill); box-shadow: var(--sh-btn); }
+:root[data-theme="light"] .btn.solid:not(.facts-btn):hover { background: var(--acc-hi); border-color: var(--acc-hi); }
+:root[data-theme="light"] .btn.solid.facts-btn { box-shadow: 0 0 0 3px rgba(92, 52, 214, .16), 0 8px 18px -10px rgba(92, 52, 214, .8); }
+:root[data-theme="light"] .car-arrow { background: rgba(225, 232, 242, .6); }
+:root[data-theme="light"] .dots button { background: rgba(225, 232, 242, .6); border-color: var(--line); }
+:root[data-theme="light"] .dots button.on { background: var(--fill); border-color: var(--fill); color: #fff; }
+
+/* panels, pills and the pictures' frames */
+:root[data-theme="light"] .pan { box-shadow: var(--sh); }
+:root[data-theme="light"] .pill { background: rgba(225, 232, 242, .65); }
+:root[data-theme="light"] .rows .pic { background: radial-gradient(60% 70% at 50% 46%, rgba(40, 140, 240, .3), transparent 76%), linear-gradient(180deg, #d6e0ee, #c5d3e6); box-shadow: var(--sh); }
+:root[data-theme="light"] .addr-card, :root[data-theme="light"] .num3 li { background: var(--card); }
+:root[data-theme="light"] .num3 li, :root[data-theme="light"] .q { box-shadow: var(--sh); }
+
+/* the windows and the phone */
+:root[data-theme="light"] .win { position: relative; border-color: rgba(12, 42, 84, .3); background: var(--float); box-shadow: var(--sh-win); }
+:root[data-theme="light"] .car-item:not([data-pos="0"]) .win { box-shadow: 0 1.6rem 2.6rem -1.4rem rgba(10, 32, 68, .4); }
+:root[data-theme="light"] .win-bar { background: #e1e8f2; }
+:root[data-theme="light"] .phone { border-color: rgba(12, 42, 84, .36); background: #e1e8f2; box-shadow: 0 1px 2px rgba(10, 32, 68, .2), 0 2.2rem 3.6rem -1.2rem rgba(10, 32, 68, .7); }
+:root[data-theme="light"] .phone-in { box-shadow: 0 0 0 1px rgba(12, 42, 84, .2); }
+/* the windows at the sides are solid under a veil of the page's colour (in the dark look they are see-through, which on a light ground would show what is behind) */
+:root[data-theme="light"] .win::after { content: ""; position: absolute; inset: 0; background: var(--veil); opacity: 0; pointer-events: none; transition: opacity var(--turn); }
+:root[data-theme="light"] .car-item:is([data-pos="-1"], [data-pos="1"]) { opacity: 1; }
+:root[data-theme="light"] .car-item:not([data-pos="0"]) .win::after { opacity: 1; }
+:root[data-theme="light"] .car-item:not([data-pos="0"]):hover .win::after { opacity: .35; transition-duration: .15s; }
+
+/* the little chart: its dots are the panel's colour, the out-of-range one is the warning colour with a ring */
+:root[data-theme="light"] .spark .pt { fill: var(--float); }
+:root[data-theme="light"] .spark .pt.out { fill: var(--warn); stroke: var(--float); }
+:root[data-theme="light"] .spark .end { fill: var(--acc); }
