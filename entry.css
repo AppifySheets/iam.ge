@@ -82,6 +82,8 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .nav-r { display: flex; align-items: center; gap: 1.5rem; }
 .nav-r .lang { color: var(--dim); font-size: .93rem; font-weight: 500; }
 .nav-r .lang:hover { color: var(--ink); }
+/* Each page names the other two languages in the bar: in full (.f), or by a two-letter code (.s) where the bar is narrow */
+.nav-r .lang .s { display: none; }
 
 /* ---------- buttons and small labels ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; height: 2.9rem; padding: 0 1.25rem; border-radius: var(--r-item); border: 1px solid var(--line2);
@@ -338,6 +340,8 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
     .nav .brand svg { width: 1.5rem; height: 1.5rem; }
     .nav-r { gap: .6rem; }
     .nav-r .lang { font-size: .88rem; }
+    .nav-r .lang .f { display: none; }
+    .nav-r .lang .s { display: inline; }
     .nav-r .btn.sm { padding: 0 .75rem; font-size: .86rem; }
     .nav-r .btn.sm .i { display: none; }
     .btn.lg { height: 3.2rem; padding: 0 1.3rem; }

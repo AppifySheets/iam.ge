@@ -1,10 +1,10 @@
-/* The dark and light button of the three pages (index.html, en/index.html and privacy.html).
+/* The dark and light button of the four pages (index.html, en/index.html, ru/index.html and privacy.html).
 
    Light is what everyone sees first, whatever the device's own setting is, so every page says data-theme="light" on
    <html> in its markup and looks right without any script. This file is loaded in the head, not deferred, so a saved
    dark choice is set before the first paint. A press changes the colours and the app's pictures together, with one
    short fade, and keeps the choice in localStorage under iam-theme ("light" or "dark"; any other value counts as
-   light). It is one choice for all three pages. Storage that is blocked or throws is ignored: the page still works,
+   light). It is one choice for all four pages. Storage that is blocked or throws is ignored: the page still works,
    it just forgets the choice.
 
    The pictures sit in app/light/ and app/dark/ with the same file names. The other look's pictures are fetched only
@@ -17,9 +17,12 @@
     'use strict';
     var KEY = 'iam-theme';
     var root = document.documentElement;
-    var georgian = (root.getAttribute('lang') || 'ka') === 'ka';
-    // what the button says it does, in the page's language: to the dark look, to the light look
-    var WORDS = georgian ? ['მუქ თემაზე გადართვა', 'ღია თემაზე გადართვა'] : ['Switch to the dark theme', 'Switch to the light theme'];
+    var lang = root.getAttribute('lang') || 'ka';
+    // what the button says it does, in the page's language: to the dark look, to the light look (any language the
+    // pages do not have reads English)
+    var WORDS = lang === 'ka' ? ['მუქ თემაზე გადართვა', 'ღია თემაზე გადართვა']
+        : lang === 'ru' ? ['Включить тёмную тему', 'Включить светлую тему']
+        : ['Switch to the dark theme', 'Switch to the light theme'];
 
     function saved() { try { return window.localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
     function keep(t) { try { window.localStorage.setItem(KEY, t); } catch (e) { /* not kept */ } }

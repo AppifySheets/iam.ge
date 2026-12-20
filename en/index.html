@@ -11,15 +11,17 @@
         (AppifySheets/personalized-health). Every call to action here points there; nothing on
         this page talks to a server.
 
-        Two languages, two files with the same structure: ../index.html (Georgian, the default at /)
-        and this one (English, at /en/). A change to one section belongs in both files.
+        Three languages, three files with the same structure: ../index.html (Georgian, the default at /),
+        this one (English, at /en/) and ../ru/index.html (Russian, at /ru/). A change to one section belongs in all
+        three files.
 
         The language travels with the visitor: every app link goes through the portal's
         language endpoint, https://app.iam.ge/language/en?back=%2F, which sets the portal's iam-lang cookie
-        and redirects to the app. The Georgian page uses /language/ka, the English page /language/en.
+        and redirects to the app. The Georgian page uses /language/ka, the English page /language/en,
+        and the Russian page /language/en too until the portal offers Russian (see ../ru/index.html).
 
         The look is plain CSS in /entry.css, the carousel is /entry.js and the dark and light button is /theme.js (the
-        only two scripts; privacy.html uses theme.js too). Both pages use them; there is no build step for these two
+        only two scripts; privacy.html uses theme.js too). All three pages use them; there is no build step for these
         pages. Light is the first look for everyone: <html> says data-theme="light" here, so the page is light without
         any script, and theme.js sets a saved dark choice before the first paint. Fonts and the app's pictures (/fonts,
         /app/light and /app/dark) are served from this site too, so a visit sends nothing to another host.
@@ -34,6 +36,7 @@
     <link rel="canonical" href="https://iam.ge/en/">
     <link rel="alternate" hreflang="ka" href="https://iam.ge/">
     <link rel="alternate" hreflang="en" href="https://iam.ge/en/">
+    <link rel="alternate" hreflang="ru" href="https://iam.ge/ru/">
     <link rel="alternate" hreflang="x-default" href="https://iam.ge/">
 
     <!-- Social preview: what a shared link shows in Messenger, Telegram, LinkedIn -->
@@ -53,8 +56,8 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
     <link rel="preload" href="/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/theme.js?v=1"></script>
-    <link rel="stylesheet" href="/entry.css?v=6">
+    <script src="/theme.js?v=2"></script>
+    <link rel="stylesheet" href="/entry.css?v=7">
     <script src="/entry.js?v=3" defer></script>
 </head>
 
@@ -93,7 +96,7 @@
     <!-- ─────────────────────────────────────────────────────────────
          BAR ON TOP
          The brand on the left, with the dark and light button beside it (hidden until theme.js shows it); the other
-         language and the sign-in button on the right.
+         languages and the sign-in button on the right.
          No price link: the cost has its own block near the end of the page.
     ───────────────────────────────────────────────────────────── -->
     <nav class="nav" aria-label="iam.ge">
@@ -104,8 +107,10 @@
                 <button type="button" class="tt" data-theme-button hidden aria-label="Switch to the dark theme" title="Switch to the dark theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
             </div>
             <div class="nav-r">
-                <!-- The same page in Georgian; the app link over there carries Georgian into the portal -->
-                <a class="lang" href="/" lang="ka" hreflang="ka">ქართული</a>
+                <!-- The same page in Georgian and in Russian; the app links over there carry that language into the
+                     portal. On a narrow screen each shows its short code (entry.css, .lang .s). -->
+                <a class="lang" href="/" lang="ka" hreflang="ka"><span class="f">ქართული</span><span class="s">KA</span></a>
+                <a class="lang" href="/ru/" lang="ru" hreflang="ru"><span class="f">Русский</span><span class="s">RU</span></a>
                 <a class="btn sm" href="https://app.iam.ge/language/en?back=%2F">Sign in<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
             </div>
         </div>
@@ -118,7 +123,7 @@
              The carousel of the app's pages, then the headline, the paragraph, the fine line and the two buttons.
              The three pages are the three .car-item windows and the three buttons under them (data-key and data-tab hold the same key).
              entry.js reads them; it holds no list. To change a page: change its key in the window (data-key, data-phone, the picture)
-             and in its button, in both language files. The pictures are app/light/t-<key>.webp (desktop, 1728x1000) and app/light/p-<key>.webp (phone, 390x800),
+             and in its button, in all three language files. The pictures are app/light/t-<key>.webp (desktop, 1728x1000) and app/light/p-<key>.webp (phone, 390x800),
              and the same names in app/dark/; theme.js swaps the folder in the addresses.
              Without the script the front window and the phone show and the buttons stay hidden.
         ───────────────────────────────────────────────────────────── -->
@@ -529,6 +534,7 @@
                 <a href="/privacy#en">Privacy</a>
                 <a href="https://app.iam.ge/language/en?back=%2F">app.iam.ge</a>
                 <a href="/" lang="ka" hreflang="ka">ქართული</a>
+                <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
             </nav>
         </div>
     </footer>
