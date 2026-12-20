@@ -35,7 +35,7 @@
         explaining it to a friend.
     -->
     <title>iam.ge | Место для ваших медицинских документов</title>
-    <meta name="description" content="Загружайте результаты анализов и другие медицинские документы. iam.ge читает их и раскладывает по порядку, чтобы вы могли сравнивать результаты за годы и показывать их врачу.">
+    <meta name="description" content="Загружайте результаты анализов и другие медицинские документы. iam.ge читает их и раскладывает по порядку, чтобы вы могли сравнивать результаты в динамике и показывать их врачу.">
     <link rel="canonical" href="https://iam.ge/ru/">
     <link rel="alternate" hreflang="ka" href="https://iam.ge/">
     <link rel="alternate" hreflang="en" href="https://iam.ge/en/">
@@ -46,7 +46,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://iam.ge/ru/">
     <meta property="og:title" content="iam.ge | Место для ваших медицинских документов">
-    <meta property="og:description" content="Ваши анализы и медицинские документы в одном месте. Храните их, сравнивайте за годы, показывайте врачу.">
+    <meta property="og:description" content="Ваши анализы и медицинские документы в одном месте. Храните их, сравнивайте в динамике, показывайте врачу.">
     <meta property="og:locale" content="ru_RU">
     <meta name="twitter:card" content="summary">
 
@@ -59,6 +59,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
     <link rel="preload" href="/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/noto-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <script src="/theme.js?v=2"></script>
     <link rel="stylesheet" href="/entry.css?v=7">
     <script src="/entry.js?v=3" defer></script>
@@ -112,8 +113,8 @@
             <div class="nav-r">
                 <!-- The same page in Georgian and in English; the app links over there carry that language into the
                      portal. On a narrow screen each shows its short code (entry.css, .lang .s). -->
-                <a class="lang" href="/" lang="ka" hreflang="ka"><span class="f">ქართული</span><span class="s">KA</span></a>
-                <a class="lang" href="/en/" lang="en" hreflang="en"><span class="f">English</span><span class="s">EN</span></a>
+                <a class="lang" href="/" lang="ka" hreflang="ka" aria-label="ქართული"><span class="f">ქართული</span><span class="s">KA</span></a>
+                <a class="lang" href="/en/" lang="en" hreflang="en" aria-label="English"><span class="f">English</span><span class="s">EN</span></a>
                 <a class="btn sm" href="https://app.iam.ge/language/en?back=%2F">Войти<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
             </div>
         </div>
@@ -190,7 +191,7 @@
                     <p class="fine">Бесплатно для пациентов · Вход через аккаунт Google, Microsoft или Apple, новый пароль не нужен.</p>
                     <div class="cta">
                         <a class="btn solid lg" href="https://app.iam.ge/language/en?back=%2F">Начать<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
-                        <a class="btn lg" href="#what">Что он умеет</a>
+                        <a class="btn lg" href="#what">Подробнее</a>
                     </div>
                 </div>
             </div>
@@ -204,7 +205,7 @@
             <div class="wrap">
                 <header class="sh">
                     <h2>Что умеет iam.ge</h2>
-                    <p class="lead">Медицинские документы обычно разбросаны: сайты клиник, почта, PDF-файлы, бумажки. Увидеть свою историю болезни целиком трудно, а перед визитом к врачу всё приходится собирать вручную. iam.ge хранит все документы в одном месте, читает их и показывает, как всё менялось со временем.</p>
+                    <p class="lead">Медицинские документы обычно разбросаны: сайты клиник, почта, PDF-файлы, бумага. Увидеть свою медицинскую историю целиком трудно, а перед визитом к врачу всё приходится собирать вручную. iam.ge хранит все документы в одном месте, читает их и показывает, как всё менялось со временем.</p>
                 </header>
                 <ul class="rows">
                     <li>
@@ -252,7 +253,7 @@
                                     <span class="stop">Закрыть</span>
                                 </div>
                                 <ul>
-                                    <li><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>Открыл профиль</span><i>Сегодня, 14:02</i></li>
+                                    <li><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>Просмотрел профиль</span><i>Сегодня, 14:02</i></li>
                                     <li><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Открыл: анализ</span><i>14:03</i></li>
                                 </ul>
                             </div>
@@ -275,7 +276,7 @@
                 </div>
                 <div class="pan addr-card">
                     <p class="cap">Например</p>
-                    <p class="addr"><span>name</span>@iam.ge</p>
+                    <p class="addr"><span>имя</span>@iam.ge</p>
                     <ul class="ticks">
                         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Лаборатория может присылать результаты прямо сюда</li>
                         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Старые документы вы пересылаете сами</li>
@@ -310,7 +311,7 @@
                     <li>
                         <span class="n">03</span>
                         <h3>Связывает с прежними результатами</h3>
-                        <p>Новый результат встаёт рядом с прежними значениями того же показателя, и изменение видно сразу.</p>
+                        <p>Новый результат привязывается к прежним значениям того же показателя, и изменение видно сразу.</p>
                     </li>
                 </ol>
             </div>
@@ -320,8 +321,8 @@
              FACTS ONLY
              What the app shows is what the documents say: values, units, the lab's reference range, dates and how a
              value changed. It never says what a result means. The one way to get an interpretation is the profile's
-             advice button (მირჩიე / Advise me / Посоветуйте, personalized-health Shared/ProfileHubView), so the copy names that
-             button and promises an answer without saying how it is made (Petre, 2026-12-05: "app only states the
+             advice button (მირჩიე / Advise me, personalized-health Shared/ProfileHubView), so the copy names that
+             button (here by its English name, the one the portal shows a Russian visitor until it speaks Russian) and promises an answer without saying how it is made (Petre, 2026-12-05: "app only states the
              facts, without interpretation. the only way to get interpretation is to press the მირჩიე button").
              The button in the card is a picture of the portal's button, not a link: there is nothing to press here.
         ───────────────────────────────────────────────────────────── -->
@@ -331,7 +332,7 @@
                     <p class="kick">Только факты</p>
                     <h2>iam.ge показывает факты и не толкует их, пока вы не попросите</h2>
                     <p class="tx">Вы видите значения, единицы, референсные интервалы и даты так, как они указаны в документе, и то, как менялось каждое значение. Сам по себе iam.ge не объясняет, что означает результат, и не делает из него выводов.</p>
-                    <p class="tx">Если нужен совет, нажмите <b>Посоветуйте</b> в своём профиле. Мы посмотрим ваши документы и ответим.</p>
+                    <p class="tx">Если нужен совет, нажмите в своём профиле кнопку <b>Advise me</b> («Посоветовать»). Мы посмотрим ваши документы и ответим.</p>
                 </div>
                 <div class="pan addr-card facts-card">
                     <p class="cap">Что показывает iam.ge</p>
@@ -342,8 +343,8 @@
                         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Рядом сам документ</li>
                     </ul>
                     <div class="facts-ask">
-                        <p class="cap">Совет, только если вы просите</p>
-                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Посоветуйте</span>
+                        <p class="cap">Совет только по вашей просьбе</p>
+                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Advise me</span>
                     </div>
                 </div>
             </div>
@@ -362,7 +363,7 @@
                         <span class="k"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>
                         <div>
                             <h3>Члены семьи</h3>
-                            <p>Документы родителей, детей и супруга в том же аккаунте, у каждого отдельно. iam.ge узнаёт, чей это документ, и сам добавляет членов семьи.</p>
+                            <p>Документы родителей, детей, мужа или жены в том же аккаунте, у каждого отдельно. iam.ge узнаёт, чей это документ, и сам добавляет членов семьи.</p>
                         </div>
                     </li>
                     <li>
@@ -376,7 +377,7 @@
                         <span class="k"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
                         <div>
                             <h3>Поиск и фильтры</h3>
-                            <p>Найдите любой анализ, документ или запись. Документы можно отфильтровать по клинике и по области медицины.</p>
+                            <p>Найдите любой анализ, документ или запись. Документы можно отфильтровать по клинике и по специальности врача.</p>
                         </div>
                     </li>
                     <li>
@@ -390,7 +391,7 @@
                         <span class="k"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
                         <div>
                             <h3>И на телефоне</h3>
-                            <p>Открывается в браузере, и его можно добавить на главный экран телефона, как приложение.</p>
+                            <p>iam.ge открывается в браузере, и его можно добавить на главный экран телефона, как приложение.</p>
                         </div>
                     </li>
                     <li>
@@ -460,7 +461,7 @@
                         <p class="cap">Сколько это стоит</p>
                         <p class="big">Нисколько.</p>
                     </div>
-                    <p class="tx">Для пациентов открыть аккаунт, хранить документы и показывать их врачу бесплатно.</p>
+                    <p class="tx">Открыть аккаунт, хранить документы и показывать их врачу пациенты могут бесплатно.</p>
                 </div>
             </div>
         </section>
@@ -477,12 +478,12 @@
                 <div class="faq">
                     <div class="faq-col">
                         <details class="q" open>
-                            <summary>Какие документы он читает?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                            <summary>Какие документы читает iam.ge?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
                             <p>Анализы, рецепты, заключения исследований, заключения врачей, выписки, форму 100, направления и записи о прививках. PDF, фотографию или скан, по одному или сразу несколько.</p>
                         </details>
                         <details class="q">
                             <summary>Сколько времени занимает чтение?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-                            <p>PDF от известной лаборатории обычно читается за несколько минут. Фотографии, скану или незнакомому формату нужно больше времени.</p>
+                            <p>PDF от известной лаборатории обычно читается за несколько минут. На фотографию, скан или незнакомый формат уходит больше времени.</p>
                         </details>
                         <details class="q">
                             <summary>Что, если система что-то прочитает неверно?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -504,7 +505,7 @@
                         </details>
                         <details class="q">
                             <summary>Заменяет ли iam.ge врача?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-                            <p>Нет. iam.ge не ставит диагнозов, не назначает лечения и не толкует результаты, пока вы не попросите. Он упорядочивает ваши документы, чтобы вы и ваш врач видели полную картину. Если нужен совет, нажмите <b>Посоветуйте</b> в своём профиле.</p>
+                            <p>Нет. iam.ge не ставит диагнозов, не назначает лечения и не толкует результаты, пока вы не попросите. Он упорядочивает ваши документы, чтобы вы и ваш врач видели полную картину. Если нужен совет, нажмите в своём профиле кнопку <b>Advise me</b> («Посоветовать»).</p>
                         </details>
                     </div>
                 </div>
