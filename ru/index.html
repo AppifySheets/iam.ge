@@ -17,11 +17,8 @@
 
         The language travels with the visitor: every app link goes through the portal's
         language endpoint, which sets the portal's iam-lang cookie and redirects to the app. The Georgian page uses
-        /language/ka, the English page /language/en.
-        This page uses /language/en for now, not /language/ru: the portal accepts ru, but it does not offer Russian
-        yet (personalized-health, Lang.Offered is Georgian and English) and most of its texts would show in English
-        with a few Russian ones mixed in. When the portal offers Russian, change the four app links below
-        (language/en?back) to language/ru.
+        /language/ka, the English page /language/en, and this page /language/ru: the portal offers Russian
+        (personalized-health, Lang.Offered), so a visitor from here gets the portal in Russian.
 
         The look is plain CSS in /entry.css, the carousel is /entry.js and the dark and light button is /theme.js (the
         only two scripts; privacy.html uses theme.js too). All three pages use them; there is no build step for these
@@ -115,7 +112,7 @@
                      portal. On a narrow screen each shows its short code (entry.css, .lang .s). -->
                 <a class="lang" href="/" lang="ka" hreflang="ka" aria-label="ქართული"><span class="f">ქართული</span><span class="s">KA</span></a>
                 <a class="lang" href="/en/" lang="en" hreflang="en" aria-label="English"><span class="f">English</span><span class="s">EN</span></a>
-                <a class="btn sm" href="https://app.iam.ge/language/en?back=%2F">Войти<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
+                <a class="btn sm" href="https://app.iam.ge/language/ru?back=%2F">Войти<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
             </div>
         </div>
     </nav>
@@ -190,7 +187,7 @@
                     <p class="sub">Загрузите то, что вам выдали в клинике, или отправьте на свой адрес @iam.ge. iam.ge прочитает документ, разложит его по порядку и покажет, как меняются показатели со временем.</p>
                     <p class="fine">Бесплатно для пациентов · Вход через аккаунт Google, Microsoft или Apple, новый пароль не нужен.</p>
                     <div class="cta">
-                        <a class="btn solid lg" href="https://app.iam.ge/language/en?back=%2F">Начать<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
+                        <a class="btn solid lg" href="https://app.iam.ge/language/ru?back=%2F">Начать<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
                         <a class="btn lg" href="#what">Подробнее</a>
                     </div>
                 </div>
@@ -321,8 +318,8 @@
              FACTS ONLY
              What the app shows is what the documents say: values, units, the lab's reference range, dates and how a
              value changed. It never says what a result means. The one way to get an interpretation is the profile's
-             advice button (მირჩიე / Advise me, personalized-health Shared/ProfileHubView), so the copy names that
-             button (here by its English name, the one the portal shows a Russian visitor until it speaks Russian) and promises an answer without saying how it is made (Petre, 2026-12-05: "app only states the
+             advice button (მირჩიე / Advise me / Посоветуйте, personalized-health Shared/ProfileHubView), so the copy names that
+             button (here by its Russian name, Посоветуйте, as the portal shows it in Russian) and promises an answer without saying how it is made (Petre, 2026-12-05: "app only states the
              facts, without interpretation. the only way to get interpretation is to press the მირჩიე button").
              The button in the card is a picture of the portal's button, not a link: there is nothing to press here.
         ───────────────────────────────────────────────────────────── -->
@@ -332,7 +329,7 @@
                     <p class="kick">Только факты</p>
                     <h2>iam.ge показывает факты и не толкует их, пока вы не попросите</h2>
                     <p class="tx">Вы видите значения, единицы, референсные интервалы и даты так, как они указаны в документе, и то, как менялось каждое значение. Сам по себе iam.ge не объясняет, что означает результат, и не делает из него выводов.</p>
-                    <p class="tx">Если нужен совет, нажмите в своём профиле кнопку <b>Advise me</b> («Посоветовать»). Мы посмотрим ваши документы и ответим.</p>
+                    <p class="tx">Если нужен совет, нажмите в своём профиле кнопку <b>Посоветуйте</b>. Мы посмотрим ваши документы и ответим.</p>
                 </div>
                 <div class="pan addr-card facts-card">
                     <p class="cap">Что показывает iam.ge</p>
@@ -344,7 +341,7 @@
                     </ul>
                     <div class="facts-ask">
                         <p class="cap">Совет только по вашей просьбе</p>
-                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Advise me</span>
+                        <span class="btn solid facts-btn"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Посоветуйте</span>
                     </div>
                 </div>
             </div>
@@ -505,7 +502,7 @@
                         </details>
                         <details class="q">
                             <summary>Заменяет ли iam.ge врача?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-                            <p>Нет. iam.ge не ставит диагнозов, не назначает лечения и не толкует результаты, пока вы не попросите. Он упорядочивает ваши документы, чтобы вы и ваш врач видели полную картину. Если нужен совет, нажмите в своём профиле кнопку <b>Advise me</b> («Посоветовать»).</p>
+                            <p>Нет. iam.ge не ставит диагнозов, не назначает лечения и не толкует результаты, пока вы не попросите. Он упорядочивает ваши документы, чтобы вы и ваш врач видели полную картину. Если нужен совет, нажмите в своём профиле кнопку <b>Посоветуйте</b>.</p>
                         </details>
                     </div>
                 </div>
@@ -520,7 +517,7 @@
                 <div class="pan end">
                     <h2>Начните</h2>
                     <p>Загрузите свой последний анализ и посмотрите, что система из него прочитает.</p>
-                    <a class="btn solid lg" href="https://app.iam.ge/language/en?back=%2F">Войти на app.iam.ge<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
+                    <a class="btn solid lg" href="https://app.iam.ge/language/ru?back=%2F">Войти на app.iam.ge<svg class="i" aria-hidden="true"><use href="#i-arrowR"/></svg></a>
                     <p class="fine">Бесплатно для пациентов · Вход через аккаунт Google, Microsoft или Apple, новый пароль не нужен.</p>
                 </div>
             </div>
@@ -537,7 +534,7 @@
             <nav aria-label="Ссылки">
                 <!-- The privacy notice is one page with a Georgian and an English part; the Google sign-in consent screen links to the same page -->
                 <a href="/privacy#en">Конфиденциальность</a>
-                <a href="https://app.iam.ge/language/en?back=%2F">app.iam.ge</a>
+                <a href="https://app.iam.ge/language/ru?back=%2F">app.iam.ge</a>
                 <a href="/" lang="ka" hreflang="ka">ქართული</a>
                 <a href="/en/" lang="en" hreflang="en">English</a>
             </nav>
