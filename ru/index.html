@@ -124,39 +124,41 @@
              The carousel of the app's pages, then the headline, the paragraph, the fine line and the two buttons.
              The three pages are the three .car-item windows and the three buttons under them (data-key and data-tab hold the same key).
              entry.js reads them; it holds no list. To change a page: change its key in the window (data-key, data-phone, the picture)
-             and in its button, in all three language files. The pictures are app/light/t-<key>.webp (desktop, 1728x1000) and app/light/p-<key>.webp (phone, 390x800),
-             and the same names in app/dark/; theme.js swaps the folder in the addresses.
+             and in its button, in all three language files. The Georgian page's pictures are app/light/t-<key>.webp (desktop, 1728x1000) and
+             app/light/p-<key>.webp (phone, 390x800), and the same names in app/dark/; the English page's are in app/light/en/ and app/dark/en/,
+             the Russian page's in app/light/ru/ and app/dark/ru/, each showing the app in its own language. theme.js swaps light and dark in
+             the addresses. A new picture goes into all six folders.
              Without the script the front window and the phone show and the buttons stay hidden.
         ───────────────────────────────────────────────────────────── -->
         <section class="car-hero">
             <div class="car" id="tour" data-tab="profile">
                 <div class="car-track">
-                    <div class="car-item" data-key="profile" data-phone="/app/light/p-profile.webp" data-pos="0" aria-hidden="false">
+                    <div class="car-item" data-key="profile" data-phone="/app/light/ru/p-profile.webp" data-pos="0" aria-hidden="false">
                         <div class="win">
                             <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>app.iam.ge</span><span></span></div>
                             <div class="win-body">
                                 <div class="shot">
-                                    <img src="/app/light/t-profile.webp" alt="app.iam.ge: Профиль" width="1728" height="1000" fetchpriority="high">
+                                    <img src="/app/light/ru/t-profile.webp" alt="app.iam.ge: Профиль" width="1728" height="1000" fetchpriority="high">
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="car-item" data-key="tests" data-phone="/app/light/p-tests.webp" data-pos="1" aria-hidden="true">
+                    <div class="car-item" data-key="tests" data-phone="/app/light/ru/p-tests.webp" data-pos="1" aria-hidden="true">
                         <div class="win">
                             <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>app.iam.ge</span><span></span></div>
                             <div class="win-body">
                                 <div class="shot">
-                                    <img src="/app/light/t-tests.webp" alt="app.iam.ge: Анализы" width="1728" height="1000" loading="lazy" decoding="async">
+                                    <img src="/app/light/ru/t-tests.webp" alt="app.iam.ge: Анализы" width="1728" height="1000" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="car-item" data-key="documents" data-phone="/app/light/p-documents.webp" data-pos="-1" aria-hidden="true">
+                    <div class="car-item" data-key="documents" data-phone="/app/light/ru/p-documents.webp" data-pos="-1" aria-hidden="true">
                         <div class="win">
                             <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>app.iam.ge</span><span></span></div>
                             <div class="win-body">
                                 <div class="shot">
-                                    <img src="/app/light/t-documents.webp" alt="app.iam.ge: Документы" width="1728" height="1000" loading="lazy" decoding="async">
+                                    <img src="/app/light/ru/t-documents.webp" alt="app.iam.ge: Документы" width="1728" height="1000" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -165,7 +167,7 @@
                         <div class="phone">
                             <div class="phone-in">
                                 <div class="shot ph">
-                                    <img src="/app/light/p-profile.webp" alt="app.iam.ge: Профиль" width="390" height="800">
+                                    <img src="/app/light/ru/p-profile.webp" alt="app.iam.ge: Профиль" width="390" height="800">
                                 </div>
                             </div>
                         </div>

@@ -123,8 +123,10 @@
              The carousel of the app's pages, then the headline, the paragraph, the fine line and the two buttons.
              The three pages are the three .car-item windows and the three buttons under them (data-key and data-tab hold the same key).
              entry.js reads them; it holds no list. To change a page: change its key in the window (data-key, data-phone, the picture)
-             and in its button, in all three language files. The pictures are app/light/t-<key>.webp (desktop, 1728x1000) and app/light/p-<key>.webp (phone, 390x800),
-             and the same names in app/dark/; theme.js swaps the folder in the addresses.
+             and in its button, in all three language files. The Georgian page's pictures are app/light/t-<key>.webp (desktop, 1728x1000) and
+             app/light/p-<key>.webp (phone, 390x800), and the same names in app/dark/; the English page's are in app/light/en/ and app/dark/en/,
+             the Russian page's in app/light/ru/ and app/dark/ru/, each showing the app in its own language. theme.js swaps light and dark in
+             the addresses. A new picture goes into all six folders.
              Without the script the front window and the phone show and the buttons stay hidden.
         ───────────────────────────────────────────────────────────── -->
         <section class="car-hero">

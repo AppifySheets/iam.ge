@@ -7,7 +7,8 @@
    light). It is one choice for all four pages. Storage that is blocked or throws is ignored: the page still works,
    it just forgets the choice.
 
-   The pictures sit in app/light/ and app/dark/ with the same file names. The other look's pictures are fetched only
+   The pictures sit in app/light/ and app/dark/ with the same file names, the English and Russian pages' in their en/
+   and ru/ subfolders; a swap changes only the light or dark part of an address. The other look's pictures are fetched only
    when the button is hovered, touched, focused or pressed, so a normal visit downloads the light ones only. They are
    loaded before they are shown, so no window is empty for a moment. The privacy page has no pictures; the same
    code runs there and finds nothing to swap.
