@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+        iam.ge terms of use, served by GitHub Pages at https://iam.ge/terms.
+
+        The agreement between a person and Cloud IT LLC, which provides iam.ge. The portal links here from its consent
+        step (personalized-health, LegalLinks.cs). The doctor, viewer and doctor's assistant terms a person agrees to
+        when accepting a share live in the portal (DoctorTermsText, ViewerTermsText, DoctorAssistantTermsText) and apply
+        beside this page; the consent to processing health data is ConsentText there, and is separate on purpose.
+
+        Every statement about the service was checked against personalized-health (main at 85c37f31, 2026-12-24). When
+        the service changes in a way this page describes, change the page and its date, and give people the notice that
+        "Changes to these terms" promises.
+
+        The page names the provider with its legal form, identification code and email. Terms that Article 22 of the Law on the Protection of
+        Consumer Rights makes void (excluding liability for harm to health, say) must not be added.
+
+        Georgian is the authoritative text. Edit both languages in the same commit. The frame (head, nav, footer, styles)
+        is the privacy page's; both use the Tailwind-built /privacy.css.
+    -->
+    <title>iam.ge | მოხმარების პირობები</title>
+    <meta name="description" content="iam.ge-ს მოხმარების პირობები: რას გთავაზობთ სერვისი, რა არ შეიძლება და ვინ არის პასუხისმგებელი.">
+    <link rel="canonical" href="https://iam.ge/terms">
+
+    <!-- The portal's icon (personalized-health, L5.2.Portal.Components/wwwroot): a person in ice blue with a
+         pink heart on a blue-black tile. icon.svg is the master; the PNGs are the portal's renders of it. Same files
+         as the portal, so the tab and the home-screen tile look the same on both hosts. -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Same Tailwind setup and fonts as index.html, so the two pages look like one site -->
+    <!-- Tailwind, built ahead of time into /privacy.css from tailwind/privacy.config.js (sh tailwind/build.sh).
+         The page does not load Tailwind at runtime: a blocked CDN script used to leave it unstyled. -->
+    <!-- The dark and light button's script, shared with the entry pages (see its first lines). It is loaded here, before the
+         stylesheet and not deferred, so a saved dark choice is set before the first paint. -->
+    <script src="/theme.js?v=2"></script>
+    <link rel="stylesheet" href="/privacy.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Noto Sans Georgian', 'Noto Sans', sans-serif; }
+
+        /* The brand, drawn as the portal draws it (personalized-health, portal.css .brand): the icon's person and
+           heart without the tile, glowing in the portal's accent (#6cc8ff), then "iam.ge" in JetBrains Mono at the
+           portal's 17px. The glow is a drop shadow, which follows the drawing; a box shadow would show the box. */
+        .brand-mark { flex: none; filter: drop-shadow(0 0 7px rgba(108, 200, 255, .6)); }
+        .brand-word { font-family: 'JetBrains Mono', 'Noto Sans Georgian', ui-monospace, monospace; font-weight: 700; letter-spacing: -0.02em; }
+        .brand-word-nav { font-size: 17px; line-height: 1; color: #eaf4ff; }
+        html { scroll-behavior: smooth; }
+
+        /* The dark and light button, beside the brand as on the entry pages: one icon with no frame, a moon on the light
+           look and a sun on the dark one. It is as tall as the sign-in button, so the bar keeps its height. It starts out
+           of sight (style in the markup) and theme.js shows it. */
+        .nav-left { display: flex; align-items: center; gap: .9rem; }
+        .theme-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; color: #a1a1aa; cursor: pointer; }
+        .theme-btn:hover { color: #f4f4f5; background: rgba(244, 244, 245, .08); }
+        html[data-theme="light"] .theme-btn .sun, html[data-theme="dark"] .theme-btn .moon { display: none; }
+
+        /* Long-form text. Tailwind's CDN build has no typography plugin, so the notice styles its own
+           headings, paragraphs and lists here instead of repeating utility classes on every element. */
+        .notice h2 { font-size: 1.25rem; font-weight: 600; color: #f4f4f5; margin: 2.75rem 0 0.85rem; scroll-margin-top: 5rem; }
+        .notice h3 { font-size: 1rem; font-weight: 600; color: #e4e4e7; margin: 1.75rem 0 0.6rem; }
+        .notice p, .notice li { color: #a1a1aa; line-height: 1.8; font-size: 15px; }
+        .notice p { margin: 0 0 0.9rem; }
+        .notice ul { margin: 0 0 1rem; padding-left: 1.25rem; list-style: disc; }
+        .notice li { margin: 0.3rem 0; }
+        .notice li::marker { color: #52525b; }
+        .notice strong { color: #e4e4e7; font-weight: 600; }
+        .notice a { color: #5eead4; text-decoration: underline; text-underline-offset: 3px; }
+
+        /* The light look. Every page of the site starts light (data-theme="light" on the page's root element), whatever the
+           device is set to. The values are the entry pages' own light set: page #b5c6dc, text #2e4058, headings #081627,
+           links #033f86, bar rgba(210, 221, 235, .82), lines rgba(12, 42, 84, .18). The dark look above is unchanged.
+           The utility classes in the markup set the dark colours, so these rules name the elements and win by being more specific. */
+        html[data-theme="light"] body { background: #b5c6dc; color: #2e4058; }
+        html[data-theme="light"] nav { background: rgba(210, 221, 235, .82); border-color: rgba(12, 42, 84, .18); }
+        html[data-theme="light"] .brand-mark { filter: none; }
+        html[data-theme="light"] .brand-mark [fill="#6cc8ff"] { fill: #044a9c; }
+        html[data-theme="light"] .brand-mark [fill="#ff8a93"] { fill: #c92f4b; }
+        html[data-theme="light"] .brand-word-nav, html[data-theme="light"] footer .brand-word { color: #081627; }
+        html[data-theme="light"] .theme-btn { color: #2e4058; }
+        html[data-theme="light"] .theme-btn:hover { color: #081627; background: rgba(4, 74, 156, .08); }
+        html[data-theme="light"] nav a[href="https://app.iam.ge"] { background: rgba(225, 232, 242, .6); color: #081627; box-shadow: inset 0 0 0 1px rgba(12, 42, 84, .34); }
+        html[data-theme="light"] nav a[href="https://app.iam.ge"]:hover { background: rgba(225, 232, 242, .6); color: #033f86; box-shadow: inset 0 0 0 1px #033f86; }
+        html[data-theme="light"] .notice h1, html[data-theme="light"] .notice h2, html[data-theme="light"] .notice h3, html[data-theme="light"] .notice strong { color: #081627; }
+        html[data-theme="light"] .notice p, html[data-theme="light"] .notice li { color: #2e4058; }
+        html[data-theme="light"] .notice li::marker { color: #3f5068; }
+        html[data-theme="light"] .notice a { color: #033f86; }
+        html[data-theme="light"] hr { border-color: rgba(12, 42, 84, .18); }
+        html[data-theme="light"] footer { border-color: rgba(12, 42, 84, .18); }
+        html[data-theme="light"] footer > div { color: #3f5068; }
+        html[data-theme="light"] footer a { color: #2e4058; }
+        html[data-theme="light"] footer a:hover, html[data-theme="light"] footer a[href="/terms"] { color: #081627; }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col antialiased">
+
+    <!-- Nav: the same mark, wordmark and sign-in button as the home page -->
+    <nav class="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="nav-left">
+                <a href="/" class="flex items-center gap-2.5">
+                    <!-- Mark and wordmark: the portal's brand, the same drawing as the favicon without its tile -->
+                    <svg class="brand-mark" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(7 6) scale(2.6)"><circle cx="13" cy="9" r="6" fill="#6cc8ff"/><path fill="#6cc8ff" d="M2,29c0-6.6,4.9-12,11-12c1.3,0,2.5,0.2,3.6,0.6C15.6,18.8,15,20.4,15,22.3c0,1.9,0.9,3.6,2.4,5.1L19,29H2z"/><path fill="#ff8a93" d="M24,31l-5.2-5.1C17.7,24.8,17,23.6,17,22.3c0-1.8,1.4-3.3,3.2-3.3c1.6,0,2.9,1,3.8,2.3c0.9-1.3,2.2-2.3,3.8-2.3c1.8,0,3.2,1.5,3.2,3.3c0,1.3-0.7,2.5-1.8,3.6L24,31z"/></g></svg>
+                    <span class="brand-word brand-word-nav">iam.ge</span>
+                </a>
+                <button type="button" class="theme-btn" data-theme-button style="display:none" aria-label="მუქ თემაზე გადართვა" title="მუქ თემაზე გადართვა">
+                    <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6Z"/></svg>
+                </button>
+            </div>
+            <a href="https://app.iam.ge"
+               class="inline-flex items-center gap-2 bg-zinc-100 hover:bg-white text-zinc-900 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                შესვლა
+                <svg width="16" height="16" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <main class="notice max-w-3xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-20">
+
+        <!-- ═════════════════════════════ GEORGIAN (authoritative) ═════════════════════════════ -->
+        <article id="ka" lang="ka">
+            <p class="text-sm"><a href="#en">English</a></p>
+            <h1 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-3 text-zinc-100">მოხმარების პირობები</h1>
+            <p class="text-sm">ვერსია: 2026 წლის 24 დეკემბერი</p>
+
+            <p>ეს არის ხელშეკრულება თქვენსა და შპს ქლაუდ აითის შორის. ის ეხება პორტალს app.iam.ge-ზე, თქვენს @iam.ge ელფოსტის მისამართს და ყველაფერს, რასაც მათი მეშვეობით გთავაზობთ. თუ ამ პირობებს არ ეთანხმებით, ანგარიშს ნუ გახსნით.</p>
+
+            <h2 id="ka-provider">ვინ გთავაზობთ სერვისს</h2>
+            <p>iam.ge-ს გთავაზობთ და მის გამართულ მუშაობაზე პასუხს აგებს შპს ქლაუდ აითი (ქვემოთ: "ჩვენ").</p>
+            <ul>
+                <li>საიდენტიფიკაციო კოდი: 405217938, მეწარმეთა რეესტრი</li>
+                <li>ელფოსტა: <a href="mailto:support@iam.ge">support@iam.ge</a></li>
+            </ul>
+
+            <h2 id="ka-what">რა არის iam.ge და რა არ არის</h2>
+            <p>iam.ge ინახავს თქვენს და თქვენი ოჯახის სამედიცინო დოკუმენტებს, კითხულობს მათ და ერთ ადგილას გიჩვენებთ: დოკუმენტებს, ანალიზების შედეგებს, ჯანმრთელობის ისტორიას, ჩანაწერებსა და შეხსენებებს. შეგიძლიათ ისინი ექიმს, ოჯახის წევრს ან ხელოვნური ინტელექტის ასისტენტს გაუზიაროთ.</p>
+            <p>iam.ge არ არის სამედიცინო დაწესებულება. ის დიაგნოზს არ სვამს, მკურნალობას არ ნიშნავს და ექიმს ვერ შეცვლის. დიაგნოზსა და მკურნალობაზე გადაწყვეტილება ექიმთან ერთად მიიღეთ. წამლის მიღება პორტალში ნანახის გამო არ დაიწყოთ, არ შეწყვიტოთ და დოზა არ შეცვალოთ.</p>
+            <p><strong>iam.ge გადაუდებელი დახმარების სერვისი არ არის. თუ საქმე სასწრაფოა, დაურეკეთ 112-ს.</strong> პორტალში მოწერილ შეტყობინებას შეიძლება მაშინვე ვერავინ ნახავს.</p>
+
+            <h2 id="ka-account">თქვენი ანგარიში</h2>
+            <ul>
+                <li>ანგარიშის გახსნა 18 წლიდან შეიძლება. რეგისტრაციისას მიუთითეთ თქვენი ნამდვილი სახელი, გვარი, პირადი ნომერი და დაბადების თარიღი: მათი მიხედვით ვხვდებით, რომელი დოკუმენტი ვისია.</li>
+                <li>ანგარიში თქვენია და სხვას არ უნდა გადასცეთ. თუ გინდათ, რომ თქვენი ჩანაწერი სხვამ ნახოს, გამოიყენეთ გაზიარება.</li>
+                <li>ანგარიშში ელფოსტით შედიხართ, ამიტომ დაიცავით თქვენი საფოსტო ყუთი: ვისაც მასზე წვდომა აქვს, თქვენს ჩანაწერსაც ნახავს. თუ ფიქრობთ, რომ თქვენს ანგარიშში სხვა შევიდა, მაშინვე მოგვწერეთ.</li>
+            </ul>
+            <p>ხელშეკრულება იდება მაშინ, როცა რეგისტრაციას ასრულებთ: ავსებთ თქვენს მონაცემებს, ეცნობით თანხმობას და ამ პირობებს, ირჩევთ მისამართს და ადასტურებთ. დადასტურებამდე შეგიძლიათ უკან დაბრუნდეთ და შეცდომა გაასწოროთ. პირობები ყოველთვის ამ გვერდზეა, ქართულად და ინგლისურად; შეგიძლიათ შეინახოთ ან დაბეჭდოთ.</p>
+
+            <h2 id="ka-family">სხვა ადამიანის ჩანაწერი</h2>
+            <p>თუ სხვა ადამიანს ამატებთ ან მის დოკუმენტს ტვირთავთ, ამის უფლება უნდა გქონდეთ:</p>
+            <ul>
+                <li>18 წლამდე პირის შემთხვევაში უნდა იყოთ მისი მშობელი ან სხვა კანონიერი წარმომადგენელი;</li>
+                <li>ზრდასრულის შემთხვევაში უნდა გქონდეთ მისი ნებართვა ან იყოთ მისი კანონიერი წარმომადგენელი.</li>
+            </ul>
+            <p>თუ დოკუმენტში ისეთი ადამიანია დასახელებული, ვინც ჯერ არ გყავთ დამატებული, სისტემამ შეიძლება ის თავად დაამატოს. თუ ამ ადამიანის ჩანაწერის შენახვის უფლება არ გაქვთ, წაშალეთ ის.</p>
+            <p>ბავშვის ჩანაწერს შეიძლება ორივე მშობელი მართავდეს. მაშინ ორივე ხედავს და ცვლის მას.</p>
+
+            <h2 id="ka-documents">თქვენი დოკუმენტები</h2>
+            <p>დოკუმენტები და ჩანაწერები თქვენი რჩება. ჩვენ მხოლოდ იმის უფლებას გვაძლევთ, რომ შევინახოთ, წავიკითხოთ, გადავიყვანოთ სხვა ფორმატში, გიჩვენოთ და გადავცეთ მას, ვისაც თქვენ აირჩევთ: იმდენად, რამდენადაც ეს სერვისის მუშაობას სჭირდება. ეს უფლება დოკუმენტის ან ანგარიშის წაშლისას მთავრდება. სარეზერვო ასლებზე <a href="/privacy#ka-retention">კონფიდენციალურობის გვერდზე</a> ვწერთ.</p>
+            <p>შეინახეთ დედნები. iam.ge მოხერხებული ასლია და არა ერთადერთი ან ოფიციალური სამედიცინო ჩანაწერი.</p>
+
+            <h2 id="ka-reading">წაკითხვა და შეცდომები</h2>
+            <p>დოკუმენტებს ჩვენი პროგრამა და ხელოვნური ინტელექტი კითხულობს, ზოგჯერ კი iam.ge-ს ოპერატორი ამოწმებს. ამის მიუხედავად, შეცდომა შესაძლებელია: ციფრი, ერთეული, თარიღი, ნორმა ან ადამიანი შეიძლება არასწორად წავიკითხოთ, ან დოკუმენტი საერთოდ ვერ წავიკითხოთ. სანამ შედეგის მიხედვით რამეს გადაწყვეტთ, შეადარეთ ის დოკუმენტს. თუ პორტალსა და დოკუმენტში სხვადასხვა რამ წერია, სწორად დოკუმენტი მიიჩნიეთ და შეცდომის შესახებ მოგვწერეთ.</p>
+            <p>ნიშანი "ნორმის გარეთ" იმას ნიშნავს, რომ მნიშვნელობა ლაბორატორიის მითითებულ საზღვრებს სცდება. ეს დიაგნოზი არ არის. ნიშნის არარსებობაც არ ნიშნავს, რომ ყველაფერი რიგზეა.</p>
+            <p>დრო, რომელშიც დოკუმენტს წავიკითხავთ, განსხვავებულია და კონკრეტულ ვადას არ გპირდებით.</p>
+
+            <h2 id="ka-advice">რჩევა, შეხსენება და სხვა მინიშნებები</h2>
+            <p>როცა რჩევას ითხოვთ, თქვენს ჩანაწერს ვათვალიერებთ და გწერთ, რა ჯობია გააკეთოთ შემდეგ. პასუხის მომზადებაში ხელოვნური ინტელექტი გვეხმარება. ეს ზოგადი რჩევაა იმის მიხედვით, რაც ჩანაწერში წერია. ის გასინჯვას და ექიმის დანიშნულებას ვერ შეცვლის.</p>
+            <p>შეხსენებები, პროფილაქტიკური შემოწმებების სია, მენსტრუალური კალენდარი და ორსულობის გვერდი დასახმარებლად არის. კალენდრის სავარაუდო დღეებს ჩასახვისგან თავდასაცავად ნუ გამოიყენებთ. შეხსენება შეიძლება დაგვიანდეს ან არ მოვიდეს, ამიტომ სასიცოცხლოდ საჭირო წამალზე მხოლოდ მას ნუ დაეყრდნობით.</p>
+
+            <h2 id="ka-mail">თქვენი @iam.ge მისამართი</h2>
+            <ul>
+                <li>მისამართი სამედიცინო დოკუმენტების მისაღებად და გამომგზავნთან მიმოწერისთვისაა. მასზე მოსულ წერილებს ვკითხულობთ და იმ ელფოსტაზე გიგზავნით, რომლითაც შედიხართ.</li>
+                <li>უცნობი გამგზავნის წერილი თქვენს დადასტურებას ელოდება. თუ 30 დღეში არ დაადასტურებთ, იშლება.</li>
+                <li>მისამართიდან სარეკლამო ან მასობრივი წერილების გაგზავნა არ შეიძლება.</li>
+                <li>ვერ გპირდებით, რომ ყველა წერილი მოაღწევს: ეს გამგზავნზე და სხვა საფოსტო სერვისებზეც არის დამოკიდებული. მნიშვნელოვანი პასუხი კლინიკასთან გადაამოწმეთ.</li>
+                <li>ანგარიშის წაშლის შემდეგ მთავარი მისამართი თქვენი აღარ არის და შეიძლება სხვამ აირჩიოს. წაშლამდე გააფრთხილეთ ლაბორატორიები და კლინიკები, რომლებსაც ის მიეცით. მოკლე მისამართს, თუ გაქვთ, სხვას არ მივცემთ.</li>
+            </ul>
+
+            <h2 id="ka-sharing">გაზიარება</h2>
+            <p>თქვენ წყვეტთ, ვის და რა ვადით უზიარებთ ჩანაწერს, და გაზიარების შეწყვეტა ნებისმიერ დროს შეგიძლიათ. სანამ გაზიარება გრძელდება, მიმღები მთელ ჩანაწერს ხედავს, მათ შორის იმას, რაც მოგვიანებით დაემატება, და ფაილების ჩამოტვირთვა შეუძლია. ჩამოტვირთულ ასლს და იმას, რაც მიმღებმა უკვე ნახა, უკან ვერ დავაბრუნებთ.</p>
+            <p>თუ ჩანაწერს ხელოვნური ინტელექტის ასისტენტს აკითხებთ (მაგალითად, Claude-ს, ChatGPT-ს ან Gemini-ს), მის მწარმოებელ კომპანიას თქვენ ირჩევთ. ის წაკითხულს საკუთარი წესებით ინახავს და ჩვენ მისი წაშლა არ შეგვიძლია. ასისტენტის ბმული გასაღებია: სხვას არ მისცეთ.</p>
+
+            <h2 id="ka-doctors">თუ ექიმი ხართ ან სხვისი ჩანაწერი გაგიზიარეს</h2>
+            <p>სხვის ჩანაწერს მხოლოდ იმისთვის იყენებთ, რისთვისაც გაგიზიარეს, და მას არავის გადასცემთ ამ ადამიანის თანხმობის გარეშე, თუ კანონი სხვას არ მოითხოვს. გაზიარების მიღებისას დამატებით პირობებს გიჩვენებთ და ისინიც მოქმედებს.</p>
+            <p>ექიმი, რომელსაც ჩანაწერს უზიარებთ, ჩვენი თანამშრომელი არ არის. თავის რჩევასა და მკურნალობაზე პასუხს თავად აგებს. ვერ გპირდებით, რომ ექიმის ვინაობა და კვალიფიკაცია გადავამოწმეთ: გაუზიარეთ მას, ვისაც იცნობთ.</p>
+
+            <h2 id="ka-rules">რა არ შეიძლება</h2>
+            <ul>
+                <li>სხვა ადამიანის დოკუმენტის ატვირთვა ან ნახვა, თუ ამის უფლება არ გაქვთ;</li>
+                <li>სხვის სახელით რეგისტრაცია ან განზრახ ყალბი დოკუმენტის ატვირთვა;</li>
+                <li>სისტემის დაცვის გვერდის ავლა, სხვის მონაცემებზე წვდომის მცდელობა, ვირუსის ატვირთვა ან სერვისის განზრახ გადატვირთვა;</li>
+                <li>სერვისის კანონსაწინააღმდეგოდ გამოყენება.</li>
+            </ul>
+            <p>თუ დაცვის ხარვეზს იპოვით, მოგვწერეთ და სანამ გამოვასწორებთ, ნუ გაამჟღავნებთ.</p>
+
+            <h2 id="ka-price">ფასი</h2>
+            <p>iam.ge თქვენთვის უფასოა. თუ ოდესმე ფასიანი შესაძლებლობა დაემატება, ფასს წინასწარ გეტყვით და თანხმობის გარეშე არაფერს ჩამოგაჭრით. ინტერნეტის საფასურს თქვენს ოპერატორს უხდით.</p>
+
+            <h2 id="ka-changes">სერვისის მუშაობა და ცვლილებები</h2>
+            <p>ვცდილობთ, რომ iam.ge მუდმივად მუშაობდეს, მაგრამ ის შეიძლება შეფერხდეს გაუმართაობის, განახლების ან სხვა კომპანიების გამო, რომლებზეც დამოკიდებულია. სერვისს ვავითარებთ: შესაძლებლობები შეიძლება დაემატოს. შევცვლით ან გავაუქმებთ მხოლოდ საფუძვლიანი მიზეზით: კანონის, უსაფრთხოების ან ტექნიკური საჭიროების გამო, ან თუ კომპანია, რომელზეც ის დამოკიდებულია, მომსახურებას წყვეტს. წინასწარ გაცნობებთ, თუ ეს სერვისით სარგებლობას შეგიცვლით.</p>
+
+            <h2 id="ka-liability">პასუხისმგებლობა</h2>
+            <p>ჩვენ პასუხს ვაგებთ ზიანზე, რომელიც ჩვენი განზრახი ან გაუფრთხილებელი ქმედებით მოგადგათ, კანონით დადგენილი წესით. ამ პირობებში არაფერი არ გამორიცხავს და არ ზღუდავს ჩვენს პასუხისმგებლობას სიცოცხლისა და ჯანმრთელობისთვის მიყენებულ ზიანზე, ან იმ უფლებებს, რომლებსაც კანონი მომხმარებელს აძლევს.</p>
+            <p>კანონით დაშვებულ ფარგლებში პასუხს არ ვაგებთ იმაზე, რაც ჩვენი ბრალი არ არის, მათ შორის:</p>
+            <ul>
+                <li>ლაბორატორიის, კლინიკის ან ექიმის შეცდომაზე და იმაზე, რაც თავად დოკუმენტში არასწორად წერია;</li>
+                <li>იმაზე, რას გააკეთებს ის, ვისაც ჩანაწერი თქვენ გაუზიარეთ, ან თქვენ მიერ არჩეული ასისტენტი;</li>
+                <li>შეფერხებაზე, რომელსაც ვერ ვაკონტროლებთ, მაგალითად კავშირის ან ელექტროენერგიის გათიშვაზე.</li>
+            </ul>
+
+            <h2 id="ka-end">როგორ მთავრდება ხელშეკრულება</h2>
+            <p>ხელშეკრულება უვადოა. ანგარიშის წაშლა ნებისმიერ დროს, მიზეზის დასახელების გარეშე შეგიძლიათ პარამეტრებიდან. ეს დაუბრუნებელია, ამიტომ ჯერ ჩამოტვირთეთ დოკუმენტები, რომლებიც გჭირდებათ. რა იშლება და რა რჩება, <a href="/privacy#ka-retention">კონფიდენციალურობის გვერდზე</a> წერია.</p>
+            <p>ჩვენ შეგვიძლია ანგარიში შევზღუდოთ ან დავხუროთ, თუ ამ პირობებს მნიშვნელოვნად არღვევთ. მიზეზს მოგწერთ და გამოსწორებისთვის სულ მცირე 30 დღეს მოგცემთ. მაშინვე მხოლოდ მაშინ ვიმოქმედებთ, როცა ეს სხვა ადამიანების მონაცემების ან სისტემის დასაცავად არის საჭირო ან კანონი მოითხოვს. თუ არ ეთანხმებით, მოგვწერეთ და გადაწყვეტილებას კიდევ ერთხელ გადავხედავთ.</p>
+            <p>თუ iam.ge-ს სრულად დავხურავთ, სულ მცირე 60 დღით ადრე გაცნობებთ, რომ დოკუმენტების ჩამოტვირთვა მოასწროთ.</p>
+
+            <h2 id="ka-privacy">თქვენი მონაცემები</h2>
+            <p>რა ინფორმაციას ვინახავთ, ვინ კითხულობს და რა უფლებები გაქვთ, <a href="/privacy">კონფიდენციალურობის გვერდზე</a> წერია. ჯანმრთელობის ინფორმაციას თქვენი ცალკე თანხმობის საფუძველზე ვამუშავებთ. მის ტექსტს რეგისტრაციისას გაჩვენებთ. თანხმობის გამოხმობა ნებისმიერ დროს შეგიძლიათ.</p>
+
+            <h2 id="ka-new">ამ პირობების შეცვლა</h2>
+            <p>თუ პირობებს შევცვლით, სულ მცირე 30 დღით ადრე გაცნობებთ ელფოსტით ან პორტალში და გეტყვით, რა იცვლება. თუ ახალ პირობებს არ ეთანხმებით, მათ ძალაში შესვლამდე შეგიძლიათ ანგარიში წაშალოთ. ცვლილება, რომელსაც კანონი ან უსაფრთხოება მოითხოვს, შეიძლება უფრო ადრე ამოქმედდეს. ძველ ვერსიას მოთხოვნით გამოგიგზავნით.</p>
+
+            <h2 id="ka-law">კანონი და დავა</h2>
+            <p>ამ პირობებზე საქართველოს კანონმდებლობა ვრცელდება. თუ რამე არ მოგწონთ, ჯერ მოგვწერეთ: <a href="mailto:support@iam.ge">support@iam.ge</a>. ვეცდებით, საკითხი თქვენთან ერთად გადავწყვიტოთ. ამისგან დამოუკიდებლად, ნებისმიერ დროს შეგიძლიათ მიმართოთ საქართველოს სასამართლოს, მომხმარებლის უფლებებზე კი საქართველოს კონკურენციისა და მომხმარებლის დაცვის სააგენტოს.</p>
+            <p>თუ ამ პირობების რომელიმე ნაწილი ბათილია, დანარჩენი ძალაში რჩება. ქართულ და ინგლისურ ტექსტს შორის განსხვავებისას ქართული ტექსტი მოქმედებს.</p>
+        </article>
+
+        <hr class="my-16 border-zinc-800">
+
+        <!-- ═════════════════════════════ ENGLISH (translation) ═════════════════════════════ -->
+        <article id="en" lang="en">
+            <p class="text-sm"><a href="#ka">ქართული</a></p>
+            <h1 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight mb-3 text-zinc-100">Terms of use</h1>
+            <p class="text-sm">Version of 24 December 2026. This is a translation; the Georgian text above is the one that applies.</p>
+
+            <p>This is the agreement between you and Cloud IT LLC. It covers the portal at app.iam.ge, your @iam.ge email address and everything we offer through them. If you do not agree to these terms, do not open an account.</p>
+
+            <h2 id="en-provider">Who provides the service</h2>
+            <p>iam.ge is provided by Cloud IT LLC (შპს ქლაუდ აითი), which is responsible for running it (below: "we").</p>
+            <ul>
+                <li>Identification code: 405217938, Registry of Entrepreneurs of Georgia</li>
+                <li>Email: <a href="mailto:support@iam.ge">support@iam.ge</a></li>
+            </ul>
+
+            <h2 id="en-what">What iam.ge is, and what it is not</h2>
+            <p>iam.ge keeps your and your family's medical documents, reads them and shows them to you in one place: documents, test results, health history, notes and reminders. You can share them with a doctor, a family member or an AI assistant.</p>
+            <p>iam.ge is not a medical institution. It does not diagnose, does not prescribe treatment and cannot replace a doctor. Decide on diagnosis and treatment together with a doctor. Do not start or stop a medicine, or change its dose, because of something you saw in the portal.</p>
+            <p><strong>iam.ge is not an emergency service. If it is urgent, call 112.</strong> A message written in the portal may not be seen straight away.</p>
+
+            <h2 id="en-account">Your account</h2>
+            <ul>
+                <li>You must be 18 or older to open an account. Give your real first and last name, personal ID number and date of birth at sign-up: they are how we tell whose document is whose.</li>
+                <li>The account is yours and you may not hand it to someone else. If you want someone else to see your record, share it.</li>
+                <li>You sign in with your email, so protect your mailbox: whoever can open it can see your record too. If you think someone else got into your account, write to us at once.</li>
+            </ul>
+            <p>The agreement is made when you finish signing up: you fill in your details, read the consent and these terms, choose an address and confirm. Until you confirm, you can go back and correct a mistake. The terms are always on this page, in Georgian and English; you can save or print them.</p>
+
+            <h2 id="en-family">Somebody else's record</h2>
+            <p>If you add another person or upload their document, you must be entitled to:</p>
+            <ul>
+                <li>for someone under 18, you must be their parent or other legal representative;</li>
+                <li>for an adult, you must have their permission or be their legal representative.</li>
+            </ul>
+            <p>If a document names someone you have not added yet, the system may add them by itself. If you are not entitled to keep that person's record, delete it.</p>
+            <p>Both parents can manage a child's record. Then both see it and can change it.</p>
+
+            <h2 id="en-documents">Your documents</h2>
+            <p>Your documents and notes remain yours. You only allow us to store them, read them, convert them to another format, show them to you and pass them to whoever you choose, as far as the service needs it to work. That permission ends when you delete the document or the account. The <a href="/privacy#en-retention">privacy page</a> covers backups.</p>
+            <p>Keep the originals. iam.ge is a convenient copy, not your only or official medical record.</p>
+
+            <h2 id="en-reading">Reading and mistakes</h2>
+            <p>Documents are read by our software and by artificial intelligence, and are sometimes checked by an iam.ge operator. Mistakes are still possible: we may misread a number, unit, date, reference range or person, or fail to read a document at all. Before you decide anything from a result, compare it with the document. If the portal and the document differ, go by the document and tell us about the mistake.</p>
+            <p>"Outside the range" means that the value is beyond the limits the lab gave. It is not a diagnosis. No such mark does not mean that everything is fine either.</p>
+            <p>How long we take to read a document varies, and we do not promise a set time.</p>
+
+            <h2 id="en-advice">Advice, reminders and other hints</h2>
+            <p>When you ask for advice, we look over your record and write to you about what is best to do next. Artificial intelligence helps us prepare the answer. It is general advice based on what the record says. It cannot replace an examination or a doctor's prescription.</p>
+            <p>Reminders, the list of screenings, the cycle calendar and the pregnancy page are there to help. Do not use the calendar's estimated days as contraception. A reminder may come late or not at all, so do not rely on it alone for a medicine your life depends on.</p>
+
+            <h2 id="en-mail">Your @iam.ge address</h2>
+            <ul>
+                <li>The address is for receiving medical documents and writing back to whoever sent them. We read the mail that reaches it and send it on to the email you sign in with.</li>
+                <li>Mail from an unknown sender waits for you to confirm it. If you do not confirm it within 30 days, it is deleted.</li>
+                <li>You may not send advertising or bulk mail from the address.</li>
+                <li>We cannot promise that every message arrives: that also depends on the sender and on other mail services. Check an important result with the clinic.</li>
+                <li>Once you delete your account, your main address is no longer yours and someone else may choose it. Before you delete, tell the labs and clinics you gave it to. We never give your short address, if you have one, to anyone else.</li>
+            </ul>
+
+            <h2 id="en-sharing">Sharing</h2>
+            <p>You decide who you share the record with and for how long, and you can stop sharing at any time. While a share lasts, the recipient sees the whole record, including what is added later, and can download files. We cannot take back a downloaded copy or what the recipient has already seen.</p>
+            <p>If you let an AI assistant read the record (Claude, ChatGPT or Gemini, for example), you choose the company that makes it. It keeps what it reads under its own rules, and we cannot delete it. The assistant's link is a key: do not give it to anyone else.</p>
+
+            <h2 id="en-doctors">If you are a doctor, or someone shared a record with you</h2>
+            <p>You use another person's record only for what it was shared for, and pass it to no one without that person's consent, unless the law requires otherwise. We show you further terms when you accept a share, and they apply too.</p>
+            <p>A doctor you share the record with does not work for us and answers for their own advice and treatment. We cannot promise that we have checked a doctor's identity and qualifications: share with someone you know.</p>
+
+            <h2 id="en-rules">What is not allowed</h2>
+            <ul>
+                <li>uploading or viewing another person's document without being entitled to;</li>
+                <li>signing up in someone else's name, or uploading a document you know is false;</li>
+                <li>getting around the system's protection, trying to reach other people's data, uploading a virus or overloading the service on purpose;</li>
+                <li>using the service against the law.</li>
+            </ul>
+            <p>If you find a security flaw, write to us and do not make it public until we have fixed it.</p>
+
+            <h2 id="en-price">Price</h2>
+            <p>iam.ge is free for you. If a paid feature is ever added, we will tell you the price beforehand and charge you nothing without your agreement. You pay your own operator for the internet.</p>
+
+            <h2 id="en-changes">How the service runs and changes</h2>
+            <p>We try to keep iam.ge running all the time, but it may be interrupted by a fault, an update or the other companies it depends on. We keep developing the service: features may be added. We change or withdraw one only for a serious reason: the law, security, technical need, or a company it depends on ending its service. We will tell you beforehand if it affects how you use the service.</p>
+
+            <h2 id="en-liability">Liability</h2>
+            <p>We answer, as the law provides, for damage we cause you intentionally or through negligence. Nothing in these terms excludes or limits our liability for harm to life or health, or the rights the law gives consumers.</p>
+            <p>As far as the law allows, we do not answer for what is not our fault, including:</p>
+            <ul>
+                <li>a mistake by a lab, clinic or doctor, and anything the document itself states wrongly;</li>
+                <li>what is done by someone you shared the record with, or by the assistant you chose;</li>
+                <li>an interruption we cannot control, such as a loss of connection or electricity.</li>
+            </ul>
+
+            <h2 id="en-end">How the agreement ends</h2>
+            <p>The agreement has no end date. You can delete your account in Settings at any time, without giving a reason. This cannot be undone, so download the documents you need first. The <a href="/privacy#en-retention">privacy page</a> says what is deleted and what stays.</p>
+            <p>We may restrict or close an account that seriously breaks these terms. We will write to you with the reason and give you at least 30 days to put it right. We act at once only when that is needed to protect other people's data or the system, or when the law requires it. If you disagree, write to us and we will look at the decision again.</p>
+            <p>If we close iam.ge altogether, we will tell you at least 60 days beforehand, so that you have time to download your documents.</p>
+
+            <h2 id="en-privacy">Your data</h2>
+            <p>The <a href="/privacy#en">privacy page</a> says what information we keep, who reads it and what rights you have. We process health information on the basis of your separate consent, whose text we show you at sign-up. You can withdraw the consent at any time.</p>
+
+            <h2 id="en-new">Changes to these terms</h2>
+            <p>If we change the terms, we will tell you by email or in the portal at least 30 days beforehand, and say what changes. If you do not agree to the new terms, you can delete your account before they take effect. A change that the law or security requires may take effect sooner. We will send you an older version if you ask for it.</p>
+
+            <h2 id="en-law">Law and disputes</h2>
+            <p>The law of Georgia applies to these terms. If something is wrong, write to us first: <a href="mailto:support@iam.ge">support@iam.ge</a>. We will try to settle it with you. Whether or not you do, you can go to a Georgian court at any time or, about consumer rights, to the Georgian Competition and Consumer Agency.</p>
+            <p>If any part of these terms is invalid, the rest still applies. If the Georgian and English texts differ, the Georgian text applies.</p>
+        </article>
+    </main>
+
+    <footer class="mt-auto border-t border-zinc-800/60 py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500">
+            <span><span class="brand-word text-zinc-300">iam.ge</span> &middot; &copy; 2026</span>
+            <span class="flex items-center gap-5">
+                <a href="/terms" class="text-zinc-300">მოხმარების პირობები</a>
+                <a href="/privacy" class="hover:text-zinc-300 transition-colors">კონფიდენციალურობა</a>
+                <a href="https://app.iam.ge" class="hover:text-zinc-300 transition-colors">app.iam.ge</a>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

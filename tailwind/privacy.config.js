@@ -1,12 +1,12 @@
 /*
-  Tailwind config for privacy.html, built into /privacy.css by tailwind/build.sh.
+  Tailwind config for privacy.html and terms.html, built into /privacy.css by tailwind/build.sh.
   This is now the only Tailwind build: the entry pages use the hand-written entry.css. The page
   still uses the earlier teal accent; moving it to the entry pages' blue is a design decision of
   its own.
 */
 module.exports = {
     darkMode: 'class',
-    content: ['privacy.html'],
+    content: ['privacy.html', 'terms.html'],
     theme: {
         extend: {
             colors: {
