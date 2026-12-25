@@ -296,6 +296,10 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .foot nav { display: flex; gap: 1.6rem; flex-wrap: wrap; }
 .foot nav a:hover { color: var(--ink); }
 .foot .l { display: inline-flex; align-items: center; gap: 1rem; }
+/* who runs iam.ge and where to write; the link is underlined so that it does not depend on colour */
+.foot .who { width: 100%; }
+.foot .who a { text-decoration: underline; text-underline-offset: 3px; }
+.foot .who a:hover { color: var(--ink); }
 
 /* ---------- narrower windows ---------- */
 @media (max-width: 1100px) {
