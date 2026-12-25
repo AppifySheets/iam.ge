@@ -110,7 +110,7 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .st { display: inline-flex; flex: none; }
 .st.ok .i { color: var(--acc); }
 
-/* ---------- the first screen: the carousel of the app's pages, then the words ---------- */
+/* ---------- the first screen: the carousel of the app's pages, then the words (on a phone the words come first) ---------- */
 .car-hero { overflow-x: clip; padding: 1.5rem 0 3rem; }
 /* the window's width: 52vw up to 62rem, smaller on a short screen so the buttons under the text stay in the first screen
    (32.5rem: everything in the first screen except the picture; 1.728: the picture's width over its height), never under 36rem */
@@ -155,7 +155,7 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 .shot img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; }
 .shot.ph img.leaving { position: absolute; top: 0; left: 0; }
 
-/* the words under the carousel: the headline, the paragraph, the fine line, the buttons */
+/* the words under the carousel (above it on a phone): the headline, the paragraph, the fine line, the buttons */
 .hero-t { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero-t .sub { margin: 1.25rem auto 0; max-width: 50rem; color: var(--dim); font-size: 1.05rem; line-height: 1.65; }
 .hero-t .fine { margin: .8rem auto 0; max-width: 33rem; color: var(--quiet); font-size: .86rem; line-height: 1.5; }
@@ -335,8 +335,13 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
     .rows h3 { font-size: 1.4rem; }
     .rows .pic { padding: 1.2rem; }
 }
-/* On a phone the windows are hidden and the phone picture shows instead. */
+/* On a phone the windows are hidden and the phone picture shows instead, under the words. */
 @media (max-width: 720px) {
+    /* on a phone the words come first, then the picture; the HTML order stays (the carousel first), so keyboard focus and screen readers still meet the carousel before the words */
+    .car-hero { display: flex; flex-direction: column; }
+    .car-hero > .wrap { order: -1; }
+    .hero-t { margin-top: 0; }
+    .car { margin-top: 2rem; }
     .car-item { display: none; }
     .car-track { display: block; }
     .car-phone { width: auto; }
