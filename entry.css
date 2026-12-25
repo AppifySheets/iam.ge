@@ -115,6 +115,9 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 /* the window's width: 52vw up to 62rem, smaller on a short screen so the buttons under the text stay in the first screen
    (32.5rem: everything in the first screen except the picture; 1.728: the picture's width over its height), never under 36rem */
 .car { --cw: clamp(36rem, (100vh - 32.5rem) * 1.728, min(52vw, 62rem)); --turn: .65s; }
+/* the "example" label: pinned just above the carousel box, taking no room, so it follows the picture on a computer and on a phone */
+.car { position: relative; }
+.car-cap { position: absolute; top: -1.3rem; left: 0; right: 0; text-align: center; pointer-events: none; }
 .car-track { position: relative; display: grid; justify-content: center; }
 /* The windows sit on top of each other; data-pos says where each one stands, counted from the one in front:
    -1 and 1 look in from the sides, -2 and 2 wait outside. */
