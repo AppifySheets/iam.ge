@@ -118,7 +118,8 @@ h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 600; }
 /* the "example" label: pinned just above the carousel box, taking no room, so it follows the picture on a computer and on a phone */
 .car { position: relative; }
 .car-cap { position: absolute; top: -1.3rem; left: 0; right: 0; text-align: center; pointer-events: none; }
-.car-track { position: relative; display: grid; justify-content: center; }
+/* touch-action: up and down stay the page's own scroll; a finger going sideways goes to entry.js, which turns the carousel */
+.car-track { position: relative; display: grid; justify-content: center; touch-action: pan-y pinch-zoom; }
 /* The windows sit on top of each other; data-pos says where each one stands, counted from the one in front:
    -1 and 1 look in from the sides, -2 and 2 wait outside. */
 .car-item { grid-area: 1 / 1; width: var(--cw); transition: transform var(--turn) cubic-bezier(.3, .7, .2, 1), opacity var(--turn); }
